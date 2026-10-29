@@ -2,13 +2,13 @@
 
 # Thermostat
 
-> Controls up to 20 OSPy programs from independent temperature sources, hysteresis limits and operating windows.
+> Controls up to 20 OSPy programs from temperature sources, hysteresis limits, operating windows and a heating-water condition.
 
 ## At a glance
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.1` |
+| Version | `1.1.3` |
 | Category | [Weather, climate and environmental sensors](Plugin-Catalog#weather-climate-and-environmental-sensors) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -23,7 +23,7 @@
 
 ## What it is for
 
-Controls up to 20 OSPy programs from independent temperature sources, hysteresis limits and operating windows.
+Controls up to 20 OSPy programs from temperature sources, hysteresis limits, operating windows and a heating-water condition.
 
 ## How it works and how to configure it
 
@@ -32,6 +32,8 @@ Tested in Python 3+
 The plug-in includes a `plugin.json` manifest and reports its worker, enabled thermostats, current temperatures, unavailable sources or setup errors, active program actions, latest cycle and errors through the OSPy system health interface.
 
 The thermostat plugin checks selected temperature sources and starts or stops selected OSPy programs when the configured temperature limits are reached.
+
+Optionally require a heating-water temperature before any thermostat program can run. Select its source and channel, then set the minimum temperature. When this condition is enabled, all thermostat programs run only while the measured water temperature is above the minimum; the plugin stops them if the temperature is below the minimum or unavailable.
 
 Up to 20 thermostats can be created, edited and deleted as independent cards. Existing settings from the earlier three-slot version are retained automatically.
 
@@ -53,6 +55,9 @@ Show a short thermostat status in the OSPy home page footer.
 
 * Check interval:
 How often the temperatures are checked. Operating time boundaries are handled independently of this interval.
+
+* Require heating-water temperature:
+Turn on the main boiler-running condition. Select the source, channel, and, for Shelly, the measured temperature value. Thermostat programs run only while this temperature is above the configured minimum. The condition is disabled by default to preserve existing installations; once enabled, an unavailable or low temperature stops every thermostat program.
 
 * Add thermostat / Save thermostat / Delete:
 Create, edit or delete thermostat cards. Deleting an enabled thermostat stops its selected program.
@@ -95,6 +100,8 @@ Create, edit or delete up to 20 thermostat cards. Existing settings from the ear
 Use low and high temperature values with one decimal place to create hysteresis. For example, low 22.4 C and high 22.6 C means that no action is repeated while the temperature stays between these values.
 
 Temperature can be read from the Air Temperature DS probes, OSPy sensors, or Shelly Cloud values when the related plugin is configured.
+
+Optionally require a heating-water temperature before any thermostat program can run. Select the water-temperature source, channel and minimum temperature. Programs run only when the measured water temperature is above that value; they are stopped when the temperature is lower or unavailable.
 
 The Shelly temperature selector is used only for Shelly Cloud devices with more temperature values. For example, Temperature 3 means the third temperature value reported by the selected Shelly device.
 

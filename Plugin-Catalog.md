@@ -29,7 +29,7 @@ This catalog contains all 64 official OSPy plug-ins. Select a name for its purpo
 | [Astro Sunrise and Sunset](Plugin-sunrise-and-sunset) | `1.0.6` | Calculates astronomical dawn, sunrise, noon, sunset and dusk times for OSPy programs and mobile clients. |
 | [CHMI](Plugin-chmi) | `1.0.7` | Downloads CHMI or SHMU radar data, detects local rain and optionally controls a hardware map. |
 | [Temperature Switch](Plugin-temperature-switch) | `1.0.0` | Starts and stops OSPy programs from configured temperature sources and hysteresis limits. |
-| [Thermostat](Plugin-thermostat) | `1.1.1` | Controls up to 20 OSPy programs from independent temperature sources, hysteresis limits and operating windows. |
+| [Thermostat](Plugin-thermostat) | `1.1.3` | Controls up to 20 OSPy programs from temperature sources, hysteresis limits, operating windows and a heating-water condition. |
 | [Weather Dashboard](Plugin-weather-dashboard) | `1.0.2` | Displays selected OSPy sensor and plug-in values as configurable gauges or text. |
 | [Weather Stations](Plugin-weather-stations) | `1.0.0` | Displays selected OSPy sensor and plug-in values as configurable gauges or text. |
 | [Wind Speed Monitor](Plugin-wind-monitor) | `1.2.3` | Measures wind through PCF8583 or Modbus sensors and can log, notify or run safety actions. |
