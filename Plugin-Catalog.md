@@ -2,7 +2,7 @@
 
 # Plug-in catalog
 
-This catalog contains all 64 official OSPy plug-ins. Select a name for its purpose, operation, requirements, settings and troubleshooting information.
+This catalog contains all 65 official OSPy plug-ins. Select a name for its purpose, operation, requirements, settings and troubleshooting information.
 
 ## Irrigation and water management
 
@@ -29,7 +29,7 @@ This catalog contains all 64 official OSPy plug-ins. Select a name for its purpo
 | [Astro Sunrise and Sunset](Plugin-sunrise-and-sunset) | `1.0.6` | Calculates astronomical dawn, sunrise, noon, sunset and dusk times for OSPy programs and mobile clients. |
 | [CHMI](Plugin-chmi) | `1.0.7` | Downloads CHMI or SHMU radar data, detects local rain and optionally controls a hardware map. |
 | [Temperature Switch](Plugin-temperature-switch) | `1.0.0` | Starts and stops OSPy programs from configured temperature sources and hysteresis limits. |
-| [Thermostat](Plugin-thermostat) | `1.1.3` | Controls up to 20 OSPy programs from temperature sources, hysteresis limits, operating windows and a heating-water condition. |
+| [Thermostat](Plugin-thermostat) | `1.1.5` | Controls up to 20 OSPy programs from temperature sources, hysteresis limits, operating windows and a heating-water condition. |
 | [Weather Dashboard](Plugin-weather-dashboard) | `1.0.2` | Displays selected OSPy sensor and plug-in values as configurable gauges or text. |
 | [Weather Stations](Plugin-weather-stations) | `1.0.0` | Displays selected OSPy sensor and plug-in values as configurable gauges or text. |
 | [Wind Speed Monitor](Plugin-wind-monitor) | `1.2.3` | Measures wind through PCF8583 or Modbus sensors and can log, notify or run safety actions. |
@@ -90,13 +90,14 @@ This catalog contains all 64 official OSPy plug-ins. Select a name for its purpo
 | --- | --- | --- |
 | [Database Connector](Plugin-database-connector) | `1.1.3` | Provides shared MySQL access, backup and durable queued writes for OSPy plug-ins. |
 | [IP Scanner](Plugin-ip-scanner) | `1.0.0` | Scans the local network for devices, names, MAC addresses and common web services. |
+| [Linux System Updater](Plugin-linux-system-updater) | `1.0.0` | Checks and installs Debian Linux package updates on a schedule with live status, exclusions, SSL e-mail notices and optional reboot verification. |
 | [Network Ping Monitor](Plugin-network-ping-monitor) | `1.0.2` | Monitors three network targets through ICMP and optionally logs availability and latency. |
 | [OSPy package Backup](Plugin-ospy-backup) | `1.0.5` | Creates downloadable ZIP archives of installed plug-in data directories. |
 | [Ping Monitor](Plugin-ping-monitor) | `1.0.0` | Monitors host reachability, logs outages and can notify or restart a device after repeated failures. |
 | [Speed Monitor](Plugin-speed-monitor) | `1.0.0` | Measures and logs Internet ping, download and upload performance at scheduled intervals. |
 | [System Debug Information](Plugin-system-debug) | `1.0.1` | Displays, downloads and clears the OSPy technical debug log. |
 | [System Information](Plugin-system-info) | `1.0.1` | Displays operating-system, hardware, network, process, storage, USB, serial and optional I2C information. |
-| [System Update](Plugin-system-update) | `1.2.8` | Checks, installs and safely rolls back OSPy updates from stable or beta Git branches with backup and watchdog protection. |
+| [System Update](Plugin-system-update) | `1.2.9` | Checks, installs and safely rolls back OSPy updates from stable or beta Git branches with backup and watchdog protection. |
 | [System Watchdog](Plugin-system-watchdog) | `1.0.0` | Configures and monitors the Raspberry Pi hardware watchdog to recover from system lockups. |
 | [Usage Statistics](Plugin-usage-statistics) | `1.0.1` | Downloads and displays anonymized public OSPy usage statistics. |
 

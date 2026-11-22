@@ -2,7 +2,7 @@
 
 # OSPy plug-in documentation
 
-This Wiki documents all 64 official extensions for [OSPy](https://github.com/martinpihrt/OSPy). Every plug-in page combines its manifest, repository README and the help shipped in the OSPy user interface, so users can understand what it is for, how it works and how to configure it.
+This Wiki documents all 65 official extensions for [OSPy](https://github.com/martinpihrt/OSPy). Every plug-in page combines its manifest, repository README and the help shipped in the OSPy user interface, so users can understand what it is for, how it works and how to configure it.
 
 ## Start here
 

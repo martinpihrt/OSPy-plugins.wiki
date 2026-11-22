@@ -20,6 +20,7 @@ Other fixed-address I²C devices must not overlap. Check the plug-in page, the w
 | [Direct 16 Relay Outputs](Plugin-relay-16) | `raspberry_pi` | `gpio` | platforms: `raspberry_pi`; interfaces: `gpio` |
 | [Door Opening](Plugin-door-opening) | None | `station_output` | interfaces: `station_output` |
 | [LCD Display](Plugin-lcd-display) | `raspberry_pi`, `beaglebone`, `linux` | `i2c` | platforms: `raspberry_pi`, `beaglebone`, `linux`; interfaces: `i2c` |
+| [Linux System Updater](Plugin-linux-system-updater) | `linux`, `raspberry_pi`, `beaglebone` | None | platforms: `linux`, `raspberry_pi`, `beaglebone` |
 | [Modbus Stations](Plugin-modbus-stations) | `raspberry_pi`, `beaglebone`, `linux` | `serial` | platforms: `raspberry_pi`, `beaglebone`, `linux`; interfaces: `serial` |
 | [Pressure Monitor](Plugin-pressure-monitor) | `raspberry_pi` | `gpio` | platforms: `raspberry_pi`; interfaces: `gpio` |
 | [Pressurizer](Plugin-pressurizer) | None | `station_output` | interfaces: `station_output` |
