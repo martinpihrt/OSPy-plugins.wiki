@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Automation and integrations](Plugin-Catalog#automation-and-integrations) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -27,7 +27,7 @@ Provides authenticated Streamable HTTP MCP tools for OSPy diagnostics, bounded i
 
 ## How it works and how to configure it
 
-Plugin version: **1.0.1**. This standard OSPy plugin provides selected Model Context Protocol tools over Streamable HTTP / JSON-RPC on a separate TCP listener. Defaults: disabled, `127.0.0.1:8765`, endpoint `/mcp`. It uses the official Python MCP SDK 1.x, Uvicorn, a registered worker thread and its own asyncio event loop. Its administrator page uses OSPy's authentication, CSRF protection, templates and active theme, and server status is displayed in the footer.
+Plugin version: **1.0.2**. This standard OSPy plugin provides selected Model Context Protocol tools over Streamable HTTP / JSON-RPC on a separate TCP listener. Defaults: disabled, `127.0.0.1:8765`, endpoint `/mcp`. It uses the official Python MCP SDK 1.x, Uvicorn, a registered worker thread and its own asyncio event loop. Its administrator page uses OSPy's authentication, CSRF protection, templates and active theme, and server status is displayed in the footer.
 
 #### Requirements and installation
 
@@ -37,7 +37,7 @@ Plugin version: **1.0.1**. This standard OSPy plugin provides selected Model Con
 
 Activate the plugin in OSPy's plugin manager and open its settings. Missing or unsupported dependencies are listed with an installation button. Installation requires an administrator session and CSRF verification. A registered background worker executes a fixed `sys.executable -m pip install` command with the declared requirements. AI clients cannot provide command arguments. The page stays open and polls installation progress every second. The output panel retains the last 200 sanitized lines; known OSPy credentials, URL credentials, Bearer headers and common secret assignments are redacted. Treat remaining package-manager output as administrative diagnostic data. Output is held in memory for the current process, with a private temporary raw log removed when installation finishes. The process stops after five minutes or excessive output, and plugin shutdown cancels it. Failures report missing pip, service-environment permissions or externally managed Python when detected. Restart OSPy after successful installation.
 
-On Raspberry Pi OS with an externally managed system Python, use the virtual environment that runs the OSPy service. The plugin does not use sudo, override system package protection or install packages automatically at startup. Example manual installation:
+On Raspberry Pi OS with an externally managed system Python, run the current OSPy installer and choose **Prepare or repair the existing OSPy virtual environment**. The installer creates or reuses the environment, verifies it and migrates the service with startup recovery. Return to this page afterward to install MCP dependencies. Environment/service migration belongs to the installer; the plugin only installs its own fixed requirements into the running interpreter. The plugin does not use sudo, override system package protection or install packages automatically at startup. Example manual installation:
 
 ```sh
 /opt/OSPy/.venv/bin/python -m pip install -r /opt/OSPy/plugins/mcp_server/requirements.txt
@@ -210,6 +210,8 @@ The initial local Python 3.13 verification on Windows passed 519 core tests with
 
 The 1.0.1 local Python 3.13 verification passed 523 core tests (two expected POSIX-shell skips) and 252 plugin tests. New coverage checks mounted plugin redirects for every client action, settings and the no-JavaScript installer fallback; the background endpoint and CSRF; sanitized live status; captured output, failure reporting, retention, output limits, timeout and cancellation. An isolated browser preview using the real OSPy base template confirmed the blue panels and switches, no repeated version line, installation progress and failure details without navigation, and client creation returning to the MCP page. The preview used a simulated installer and did not update Raspberry Pi packages.
 
+The installer-migration and all-language follow-up passed 544 core tests (two expected POSIX-shell skips) and 253 plugin tests locally on Python 3.13. Executable isolated Bash tests cover fresh setup, existing service migration, repeated runs, preparation failure, conflicting service configuration, restart failure/loops and restoration of the prior state. Packaged PO/MO tests cover all seven languages and format fields. Real apt/systemd migration on Raspberry Pi remains a deployment acceptance check; the reported manual virtual-environment conversion is separate evidence.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -230,7 +232,7 @@ Python 3.11.2 or newer is required. The baseline OSPy version is 3.0.376, but st
 
 - Activate MCP Server in the plugin manager and open its settings using an administrator account. Missing or unsupported dependencies appear with an installation button.
 
-- Install dependencies into the Python environment running the OSPy service, then restart OSPy. Installation uses a fixed pip command in the background without sudo or overrides for externally managed system Python. Use the service virtual environment if system package protection prevents installation.
+- Install dependencies into the Python environment running the OSPy service, then restart OSPy. Installation uses a fixed pip command in the background without sudo or overrides for externally managed system Python. If system package protection prevents installation, run the current OSPy installer and choose Prepare or repair the existing OSPy virtual environment. The installer owns environment preparation and service migration; return here afterward to install MCP dependencies.
 
 - Keep the listener on loopback, choose an unused port, configure your HTTPS proxy or VPN and add the exact HTTP Host value used by the client. Enable the listener explicitly, save and check plugin health and the footer.
 

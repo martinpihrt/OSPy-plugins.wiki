@@ -41,7 +41,7 @@ This catalog contains all 66 official OSPy plug-ins. Select a name for its purpo
 | [Door Opening](Plugin-door-opening) | `1.0.0` | Activates a selected OSPy station for a bounded door or gate opening interval. |
 | [Energy Meter](Plugin-energy-meter) | `1.0.7` | Monitors Shelly three-phase electricity meters and stores import, export, tariff, cost and solar calculations. |
 | [Photovoltaic Boiler](Plugin-photovoltaic-boiler) | `1.0.0` | Controls boiler heating between photovoltaic surplus and the public grid using configured temperature sources. |
-| [Shelly Cloud Integration](Plugin-shelly-cloud-integrator) | `1.0.8` | Loads and caches configured Shelly device states from the Shelly Cloud API for OSPy and other plug-ins. |
+| [Shelly Cloud Integration](Plugin-shelly-cloud-integrator) | `1.0.9` | Loads and caches configured Shelly device states from the Shelly Cloud API for OSPy and other plug-ins. |
 | [Venetian Blind](Plugin-venetian-blind) | `1.2.8` | Controls configured Shelly or compatible blinds, including tilt positions, automation rules and mobile actions. |
 
 ## Automation and integrations
@@ -50,7 +50,7 @@ This catalog contains all 66 official OSPy plug-ins. Select a name for its purpo
 | --- | --- | --- |
 | [Automation Rules](Plugin-automation-rules) | `1.1.4` | Builds graphical AND/OR rules over cached provider and OSPy values, sends detailed notifications and optionally performs guarded control actions with incident locking. |
 | [Home Assistant](Plugin-mqtt-home-assistant) | `1.0.1` | Publishes OSPy devices, controls and sensor values through Home Assistant MQTT Discovery. |
-| [MCP Server](Plugin-mcp-server) | `1.0.1` | Provides authenticated Streamable HTTP MCP tools for OSPy diagnostics, bounded irrigation control and explicit plugin integrations. |
+| [MCP Server](Plugin-mcp-server) | `1.0.2` | Provides authenticated Streamable HTTP MCP tools for OSPy diagnostics, bounded irrigation control and explicit plugin integrations. |
 | [MQTT](Plugin-mqtt) | `1.0.1` | Shared MQTT client, status publishing and remote OSPy control. |
 | [Remote FTP Control](Plugin-remote-ftp-control) | `1.0.0` | Exchanges command and status files through FTP for legacy remote control of OSPy. |
 | [RS485 Communication](Plugin-rs485-communication) | `1.0.3` | Provides a central RS485 worker and FIFO rs485_queue for OSPy plug-ins, with Waveshare CH343G auto-detection, status monitoring and adapter testing. |

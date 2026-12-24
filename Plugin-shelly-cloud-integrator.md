@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.8` |
+| Version | `1.0.9` |
 | Category | [Energy and building control](Plugin-Catalog#energy-and-building-control) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -28,6 +28,8 @@ Loads and caches configured Shelly device states from the Shelly Cloud API for O
 ## How it works and how to configure it
 
 Tested in Python 3+
+
+Version 1.0.9 translates the HTTP response message before inserting the response status, so the shared language catalog can match the message template.
 
 The plug-in includes a `plugin.json` manifest and reports its worker, Shelly server, configured, loaded and online devices, retry state, latest request and errors through the OSPy system health interface. The cloud authorization key is not included in diagnostics or the settings JSON endpoint.
 
