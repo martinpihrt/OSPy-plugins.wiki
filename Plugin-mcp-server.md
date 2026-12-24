@@ -4,8 +4,6 @@
 
 > Provides authenticated Streamable HTTP MCP tools for OSPy diagnostics, bounded irrigation control and explicit plugin integrations.
 
-This plug-in is available from the `beta` plug-in channel.
-
 ## At a glance
 
 | Item | Value |
