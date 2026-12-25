@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -52,6 +52,10 @@ Stop Command for all stations.
 
 * Status:
 Status window from the plugin.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `cli_control__status` with the `read` permission and empty arguments `{}`. Enabled state and last command execution time; no commands or command output are exposed. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## In-app help and settings notes
 
@@ -274,6 +278,8 @@ This option is useful for some file-downloading CGI programs that use "Content-D
 --auth-no-challenge If this option is given, wget will send Basic HTTP authentication information (plaintext username and password) for all requests, just like wget 1.10.2 and prior did by default.
 
 Use of this option is not recommended, and is intended only to support some few obscure servers, which never send HTTP authentication challenges, but accept unsolicited auth info, say, in addition to form-based authentication.
+
+MCP Server
 
 ### Related links and diagrams
 

@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -43,6 +43,10 @@ This plugin prints debug information from events log file. You must first enable
 For download event-log file as txt click on to txt.
 
 The plug-in includes an OSPy `plugin.json` manifest and implements `health()`. Diagnostics reports whether debug logging is enabled and whether its log file is available.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `system_debug__status` with the `read` permission and empty arguments `{}`. Technical-debug logging enabled flag; no log-file contents. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## Support
 

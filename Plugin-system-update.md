@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.2.9` |
+| Version | `1.2.10` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -52,6 +52,10 @@ Show data from plugin in footer on home page.
 
 * Status:
 Status window from the plugin, including the exact current and target commits and the latest verified stable release.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `system_update__status` with the `read` permission and empty arguments `{}`. Cached update channel, current/target revision, available-update flag, last check/update/rollback; does not contact GitHub or update. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## In-app help and settings notes
 
@@ -108,6 +112,8 @@ Show data from plugin in footer on home page.
 - Status
 
 Status window from the plugin.
+
+MCP Server
 
 ## Support
 

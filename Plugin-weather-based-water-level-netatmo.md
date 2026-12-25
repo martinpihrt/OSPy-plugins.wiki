@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt, Vaclav Hrabe |
 | License | `GPL-3.0` |
@@ -86,6 +86,10 @@ Status window from the plugin.
 
 note: if you set the minimum percent to 0%, the time switch stations set to 0. In the preview program on the main page, then it looks like the program is not working.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `weather_based_water_level_netatmo__status` with the `read` permission and empty arguments `{}`. Cached weather/Netatmo rain totals in mm, days used and water-adjustment percentage; no Netatmo credentials or request. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -95,6 +99,8 @@ When weather-based water level is enabled, the weather will be checked every hou
 This plug-in is based on Philippe Larduinat (philippelt@users.sourceforge.net) - for NetAtmo.
 
 For OSPy ported Václav Hrabě (Thank you).
+
+MCP Server
 
 ## Support
 

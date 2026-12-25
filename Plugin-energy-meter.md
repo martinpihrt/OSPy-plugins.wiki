@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.7` |
+| Version | `1.0.8` |
 | Category | [Energy and building control](Plugin-Catalog#energy-and-building-control) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -65,6 +65,10 @@ Local files are stored in the OSPy plug-in data directory as `state.json`, the b
 
 The OSPy diagnostics page calls `health()`. It reports worker state, whether at least one configured meter is online, the last successful read, the latest error and per-meter source/status details. Connection errors are also written to the OSPy event log.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `energy_meter__status` with the `read` permission and empty arguments `{}`. All electricity meters: per-phase power, import/export energy, tariff cost and availability. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -102,6 +106,8 @@ Use the calendar-day selector on the overview to inspect any retained past day. 
 Applied import and feed-in prices, currency, cost and income are stored permanently with each interval in local and SQL history and CSV export. Equal tariff start and end times mean the complete selected day. If an interval crosses a tariff boundary, its price is calculated as a time-weighted combination of the applicable tariff segments. The history table shows the stored tariff, currency and both applied prices, while the overview displays the resulting cost and feed-in income for the selected day, yesterday, the current month and the current year. Later tariff changes do not recalculate historical prices or totals. Overview monetary totals include only records in the currently configured currency because currencies are not converted or added together.
 
 History can be kept in local JSON, SQL through Database Connector, or both. The OSPy mobile API receives live meter power, period totals and bounded history.
+
+MCP Server
 
 ## Support
 

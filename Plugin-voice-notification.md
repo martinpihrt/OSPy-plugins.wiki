@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Notifications and remote communication](Plugin-Catalog#notifications-and-remote-communication) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -67,6 +67,10 @@ file must be in mp3 or wav format!
 
 Visit [Martin Pihrt's blog](https://pihrt.com). for more information.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `voice_notification__status` with the `read` permission and empty arguments `{}`. Worker/playback timestamps, configured volume and stopped state; does not play audio or expose queued announcements. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -82,6 +86,8 @@ You can upload any song with any name in mp3 and wav format to the song director
 Unlike the "voice station" package, this extension has a connection to the program scheduler (ie how the programs and stations assigned in them are set up.) In this extension, the song is played some time before the program starts...
 
 Visit and for more information
+
+MCP Server
 
 ### Related links and diagrams
 

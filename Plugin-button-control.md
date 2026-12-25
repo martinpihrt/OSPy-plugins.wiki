@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -47,6 +47,10 @@ First stop everything running and then start the program. If we want to start a 
 Run-now program 1 Run-now program 2 Run-now program 3 Run-now program 4 Run-now program 5 Run-now program 6 Run-now program 7 Run-now program 8 Restart system (OS system) Shutdown system (OS system) Stop stations Enable scheduler Disable Scheduler
 * Status:
 Status window from the plugin.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `button_control__status` with the `read` permission and empty arguments `{}`. Button polling availability, last successful I2C poll and cached LED output bitmap. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## In-app help and settings notes
 
@@ -119,6 +123,8 @@ Note: the buttons must not have the same address as the LCD display. You must ch
 First stop
 
 First stop everything running and then start the program. If we want to start a new program and add it to the running ones, we will leave this option off.
+
+MCP Server
 
 ### Related links and diagrams
 

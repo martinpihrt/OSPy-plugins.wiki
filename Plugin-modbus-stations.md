@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -52,6 +52,10 @@ Enter the speed at which the connected modules communicate. Example: 4800, 9600,
 
 * Status:
 Status window from the plugin.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `modbus_stations__status` with the `read` permission and empty arguments `{}`. Configured output-board count/baud rate, communication worker and last successful transaction/error timestamps. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## In-app help and settings notes
 
@@ -166,6 +170,8 @@ Waveshare.com/wiki
 USB TO RS485
 
 This is an industrial USB to RS485 converter with original FT232RL inside.
+
+MCP Server
 
 ### Related links and diagrams
 

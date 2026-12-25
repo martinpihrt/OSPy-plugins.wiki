@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Notifications and remote communication](Plugin-Catalog#notifications-and-remote-communication) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -116,6 +116,10 @@ Stop all stations and disable the scheduler.
 #### Example
 [![](https://github.com/martinpihrt/OSPy-plugins/blob/master/plugins/telegram_bot/static/images/phone1.png?raw=true)](https://github.com/martinpihrt/OSPy-plugins/blob/master/plugins/telegram_bot/static/images/phone1.png) [![](https://github.com/martinpihrt/OSPy-plugins/blob/master/plugins/telegram_bot/static/images/phone2.png?raw=true)](https://github.com/martinpihrt/OSPy-plugins/blob/master/plugins/telegram_bot/static/images/phone2.png)
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `telegram_bot__status` with the `read` permission and empty arguments `{}`. Cached bot connection, polling and message timestamps; no bot tokens, chats or message contents. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -155,6 +159,8 @@ Commands
 The plugin uses the official Telegram Bot API directly and does not install python-telegram-bot automatically.
 
 Example
+
+MCP Server
 
 ### Related links and diagrams
 

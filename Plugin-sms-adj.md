@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Notifications and remote communication](Plugin-Catalog#notifications-and-remote-communication) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -78,6 +78,10 @@ Status window from the plugin.
 
 Visit [Martin Pihrt's blog](https://pihrt.com/clanky/moje-rapsberry-pi-sms-ovladani-rpi). for more information.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `sms_adj__status` with the `read` permission and empty arguments `{}`. Cached modem connectivity, signal strength percentage and last polling/error timestamps; no SMS text, numbers or commands. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -89,6 +93,8 @@ This plugin needs Gammu. If not installed Gammu and Python-Gammu, plugin install
 On first use please wait for status
 
 Visit for more information
+
+MCP Server
 
 ### Related links and diagrams
 

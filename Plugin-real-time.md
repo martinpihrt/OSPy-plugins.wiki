@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -62,6 +62,10 @@ Visit [Martin Pihrt's blog](https://pihrt.com/clanky/moje-rapsberry-pi-gpio-a-i2
 
 Note: For this plugin neaded enabled I2C bus and SMBus in system.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `real_time__status` with the `read` permission and empty arguments `{}`. Last cached NTP/RTC readings and synchronization/error timestamps; does not query NTP or set the clock. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -75,6 +79,8 @@ DS1307 Real time
 Connected via interface
 
 On the main OSPy board by pihrt.com is already installed this RTC circuit.
+
+MCP Server
 
 ### Related links and diagrams
 

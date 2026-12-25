@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Energy and building control](Plugin-Catalog#energy-and-building-control) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -46,11 +46,17 @@ Start opening door for the selected station and time.
 
 The plug-in includes an OSPy `plugin.json` manifest, registers its one-shot activation worker with the shared plug-in runtime, and implements `health()`. Diagnostics reports the selected output, configured opening time, worker state, and whether a Door Opening run is active.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `door_opening__status` with the `read` permission and empty arguments `{}`. Selected output, opening duration and whether an opening is currently in progress. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
 
 This plugin allows to activate for a certain time a given output (station) to which an electromagnetic lock is connected, or an input for controlling the door gate travel)
+
+MCP Server
 
 ## Support
 

@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.0` |
+| Version | `1.1.4` |
 | Category | [Automation and integrations](Plugin-Catalog#automation-and-integrations) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -27,7 +27,7 @@ Provides authenticated Streamable HTTP MCP tools for OSPy diagnostics, bounded i
 
 ## How it works and how to configure it
 
-Plugin version: **1.1.0**. This standard OSPy plugin provides selected Model Context Protocol tools over Streamable HTTP / JSON-RPC on a separate TCP listener. Defaults: disabled, `127.0.0.1:8765`, endpoint `/mcp`. It uses the official Python MCP SDK 1.x, Uvicorn, a registered worker thread and its own asyncio event loop. Its administrator page uses OSPy's authentication, CSRF protection, templates and active theme, and server status is displayed in the footer.
+Plugin version: **1.1.3**. This standard OSPy plugin provides selected Model Context Protocol tools over Streamable HTTP / JSON-RPC on a separate TCP listener. Defaults: disabled, `127.0.0.1:8765`, endpoint `/mcp`. It uses the official Python MCP SDK 1.x, Uvicorn, a registered worker thread and its own asyncio event loop. Its administrator page uses OSPy's authentication, CSRF protection, templates and active theme, and server status is displayed in the footer.
 
 #### Requirements and installation
 
@@ -90,7 +90,7 @@ Clients discover names, descriptions, JSON Schema parameters and read-only hints
 | `ospy__sensors` | read | Sensor values using OSPy's serializer |
 | `ospy__settings` | read | Supported non-secret settings |
 | `ospy__plugins` | read | Installed plugin IDs, versions and running state |
-| `ospy__plugin_snapshot` | read | `plugin`: running plugin ID; health and explicit provider snapshot |
+| `ospy__plugin_snapshot` | read | `plugin`: running plugin ID; health and optional provider snapshot |
 | `ospy__system` | read | OSPy, plugin and Python versions, platform and safe Run-Once capability |
 | `ospy__diagnostics` | read | Core component health |
 | `ospy__logs` | read | `kind`: `runs` or `events`; `limit`: 1–500, default 100 |
@@ -158,7 +158,7 @@ Configure DNS and the TLS certificate for the installation. Preserve MCP methods
 
 #### Registering tools from other plugins
 
-Installed Python plugins are trusted local code with OSPy's process privileges. MCP does not automatically export all functions, settings, files or CLI commands. UPS Monitor (`ups_adj`), Network Ping Monitor (`network_ping_monitor`), RS485 (`rs485_communication`) and CLI Control (`cli_control`) can use the common health/provider read adapter. Additional capabilities require explicit registration by their own code.
+Installed Python plugins are trusted local code with OSPy's process privileges. MCP does not automatically export all functions, settings, files or CLI commands. The common snapshot tool returns health even if the running plugin has no provider contract or its provider fails. Its `provider` field is `null` when unavailable and `provider_status` is `not_supported`, `error` or `ok`. Additional capabilities require explicit registration by their own code. UPS Monitor 1.0.6 provides `ups_adj__status`, a read-only cached mains and countdown report (not battery measurements).
 
 The recommended hook is `mcp_register`, discovered on running plugins during discovery or a call, even when MCP starts after the provider:
 
@@ -258,11 +258,27 @@ Access tokens last 15 minutes. A connection can renew access for up to 30 days f
 
 In **OAuth connections**, revoke a grant to invalidate subsequent access and renewal, or delete its registered client to remove all of that client's connections. Password changes, administrator-role removal, account deletion, changed two-factor settings and passwordless mode invalidate affected grants. Disabling OAuth stops accepting its tokens while fixed client tokens continue to work; it does not erase stored grants. Reconnecting after expiry/revocation requires a new consent.
 
+Since 1.1.2, each enabled OAuth connection has Read, Control and Configure switches and a **Save permissions** button. Saving an unchanged selection is a no-op. Saving a different selection invalidates the old access and refresh tokens immediately, while retaining the registered OAuth client. The row displays the requested permissions and **Reauthorization required**. Reconnect the application (in ChatGPT, use the existing plugin's connection settings) to start a new OAuth authorization; the same administrator must review and explicitly approve the new consent. OSPy cannot initiate ChatGPT's reconnect on its behalf. If the client requests all selected scopes, the consent preselects only those scopes, and can never grant more than that selection. If it does not request all of them, approval is blocked until the client requests them or the administrator edits the selection. The request expires after 24 hours or the old grant's expiry, whichever is earlier. On success a new grant and token family replace the revoked one; old tokens remain invalid. Revoking a pending row cancels the request. The client registration is retained and other grants, fixed Bearer tokens and their permissions are unaffected. A client may elect to register again on reconnect; a new client ID requires ordinary explicit consent and does not inherit the previous client's requested selection.
+
+The protected resource metadata advertises all three supported scopes, and the initial HTTP authentication challenge does not force the `read` scope. New authorizations still select only Read by default; extra permissions require explicit consent. Editing an existing connection also allows that registered client to request all advertised scopes, without extending any issued token. Refresh the client's MCP tool discovery after its OAuth authorization succeeds. The exact reconnect and discovery flow depends on the client.
+
 OAuth grants, registered clients and hashed authorization/access/refresh credentials share the existing `ospy/data/mcp/mcp.sqlite3` database. Fixed tokens remain recoverable for the requested show/copy feature; OAuth tokens are never displayed. Registered confidential-client secrets are protected by database permissions and backups. System backup includes the OAuth tables with the existing credential snapshot. Restore brings back the saved grant/revocation state, so protect backups and revoke connections when appropriate.
 
 Registration is bounded to 100 clients and 10 accepted registrations per minute; expired unused registrations are removed after one day. Pending requests last ten minutes and are capped at 200, with 60 accepted authorizations per minute. Codes last two minutes, grants are capped at 100 and each grant retains at most 4096 refresh-token records for replay detection. Administrators can remove unused registered clients in settings. These limits supplement the listener's body/concurrency limits; use proxy rate limiting for a public installation.
 
 The 1.1.0 OAuth verification passed the complete local OSPy suite (531 tests, two expected POSIX skips), the plugin suite and plugin-owned integration cases. Coverage includes real SDK HTTP with OAuth and fixed tokens, registration, PKCE, audience/redirect checks, refresh replay revocation, HTTP Basic/public clients, the actual OSPy password login and fixed consent return, explicit permission consent, CSRF, account changes and system backup. The old master baseline keeps fixed-token features and rejects OAuth without the companion core support. All seven catalogs contain 8,313 current keys with compiled MO files. New OAuth translations were supplied directly after Google Translate returned HTTP 429; this does not represent independent linguistic review in every language. Actual ChatGPT authorization and Raspberry Pi acceptance remain deployment checks.
+
+#### Sensor readings
+
+Since 1.1.3, `ospy__sensors` serializes every object from the finite native sensor snapshot using the mobile API's `_sensor_data` helper. It returns JSON objects rather than Python object addresses. Each item contains `id`, `legacy_index`, `name`, `enabled`, the native `last_response` and `last_response_datetime`, and `display.reading` with `value`, `unit` and `status`. Use `display.connected` and `enabled` alongside the reading status: a stored value alone does not establish a current connection. The native response timestamp denotes the last received sensor response in the controller's existing format, not a new measurement made by the MCP request. Empty values remain pending and probe errors retain the native status. Unsupported sensor types remain unavailable according to the native serializer.
+
+Measurements owned by other plugins are exposed separately through their explicit read-only tools: `air_temp_humi__status` provides DHT and DS18B20 readings; `wind_monitor__status` provides accepted wind measurements. Update and activate those plugins as well as MCP Server, then refresh discovery or reconnect your AI client. No tool triggers hardware polling, station actions or configuration changes. Their `measured_at` timestamps are UTC ISO 8601 and derive from the last successful source sample; values older than 30 seconds are marked stale and current values are null.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `mcp_server__status` with the `read` permission and empty arguments `{}`. Listener state, OAuth-enabled flag and IDs of plugins with registered MCP tools; no clients, credentials or audit contents. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
+The full integrated reference lists all 67 plugin read commands and 18 core commands in [the OSPy MCP guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md#complete-integrated-tool-reference). `air_temp_humi__ds18b20 {}` returns all six DS18B20 channels separately from the combined DHT/DS status. Update MCP Server and the integrated plugin set together; all additional plugin tools use only `read`.
 
 ## In-app help and settings notes
 
@@ -344,6 +360,8 @@ Authorization requires a validated administrator login, explicit consent and CSR
 
 Use OAuth connections in settings to revoke access, or delete a registered client to remove all its connections. Password, administrator role, account or two-factor changes invalidate affected grants. Disabling OAuth pauses OAuth access without deleting grants; fixed client tokens continue to work. Reconnect after expiry or revocation.
 
+Saving changed permissions revokes the existing access and refresh tokens. Reconnect the application and approve access again; do not delete the registered OAuth client.
+
 OAuth data shares the existing MCP credential database and is included in system backup. Authorization codes and OAuth access and refresh tokens are stored as hashes and never displayed. Protect backups because restoring them also restores the saved grant and revocation state. Registered clients, pending requests, grants and renewal history have bounded retention; remove unused clients in settings if registration is full.
 
 Local SDK tests cover authorization, renewal, revocation and permissions. Complete a separate connection test in your actual ChatGPT account through the deployed HTTPS proxy; account availability and production consent cannot be established by local tests.
@@ -357,6 +375,8 @@ For a temporary PowerShell session:
 In Bash, read the token without displaying it:
 
 Check /mcp in Codex and request ospy__system and ospy__status first, followed by stations, programs, sensors and logs. A configuration parser check alone does not verify connectivity to your endpoint. Other clients must support Streamable HTTP and a custom Bearer header; this plugin does not provide OAuth discovery.
+
+ospy__sensors returns JSON objects using the mobile API serializer: id, name, last_response_datetime and display.reading with value, unit and status. display.connected identifies connectivity; cached values do not prove a current measurement.
 
 ### Clients, tokens and permissions
 

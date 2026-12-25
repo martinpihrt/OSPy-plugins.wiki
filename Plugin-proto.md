@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Utilities and development examples](Plugin-Catalog#utilities-and-development-examples) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -48,6 +48,10 @@ plugins
 The static files will be made accessible automatically at the following location: /plugins/plugin_name/static/...
 
 All *.md files in the docs directory will be visible in the help page. The README.md (if available) will be the first entry in the help page and might be used in the future as a description for plug-in browsing.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `proto__status` with the `read` permission and empty arguments `{}`. Example plugin worker availability and cached cycle counter. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## In-app help and settings notes
 
@@ -116,6 +120,8 @@ This plugin is disabled by default. If you are reading this, the proto plugin is
 Inside the plugin, there is a demonstration of how to display statements in the log, in the footer area on the home page and in the station running area (where we can list, for example, the flow rate in liters at a given station).
 
 Github plugins repository
+
+MCP Server
 
 ### Related links and diagrams
 

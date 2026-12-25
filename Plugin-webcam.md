@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -52,6 +52,10 @@ If checked flip image vertically image from cam is flip horizontally.
 * Status:
 Status window from the plugin.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `webcam__status` with the `read` permission and empty arguments `{}`. Configured webcam resolution/flips, enabled state and cached fswebcam availability; no capture or image data. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -61,6 +65,8 @@ This plugin needs fswebcam
 If fswebcam is not installed, install it from the system package manager
 
 On first use please wait for status
+
+MCP Server
 
 ## Support
 

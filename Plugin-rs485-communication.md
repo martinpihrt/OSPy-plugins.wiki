@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.3` |
+| Version | `1.0.4` |
 | Category | [Automation and integrations](Plugin-Catalog#automation-and-integrations) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -119,6 +119,10 @@ Frames, fixed-length reads and delimiter reads are bounded to 65,536 bytes and t
 
 Opening the USB serial port confirms OS/driver/permissions and serial configuration. It cannot prove RS485 A/B wiring or a slave response without transmitting a protocol-specific request. Protocol-specific tests belong in the dependent device plug-in.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `rs485_communication__status` with the `read` permission and empty arguments `{}`. Cached active port, serial transaction/byte counters, queue depths/completions/failures and last test/communication result. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -182,6 +186,8 @@ Atomic multi-step protocol
 Use call() when one protocol operation needs several writes and reads. The callback runs entirely inside the RS485 worker and remains atomic with respect to other queued plug-ins.
 
 The settings page shows the current queue depth, active queue client, completed/error counters, peak queue depth and the last queue waiting time.
+
+MCP Server
 
 ### Related links and diagrams
 

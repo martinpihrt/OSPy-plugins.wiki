@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -38,6 +38,10 @@ The plug-in includes an OSPy `plugin.json` manifest, registers its daily adjustm
 * Enter an adjustment for January - December:
 value range is 0-999 (0 = 0% to 999 = 999% water run Time)
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `monthly_water_level__status` with the `read` permission and empty arguments `{}`. All twelve configured monthly water percentages and the most recently applied month/percentage. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -47,6 +51,8 @@ Enter an adjustment for each month (% irrigation time).
 In this way the total time of all programs in a given month is adjusted.
 
 A value above 100% increases the time, a value below 100% shortens the time. 100% means without any modification.
+
+MCP Server
 
 ## Support
 

@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Notifications and remote communication](Plugin-Catalog#notifications-and-remote-communication) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -140,6 +140,10 @@ send_wind
 
 * Selecting command xx:
 Sending command in  message body E-mail for run  via selecting. Reboot OS system, Shutdown OS system, Run program 1-8 if exists.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `email_reader__status` with the `read` permission and empty arguments `{}`. Reader availability, polling interval, last mailbox check and message count; no mail contents or commands. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## In-app help and settings notes
 
@@ -304,6 +308,8 @@ send_wind
 Selecting command xx
 
 Reboot OS system Shutdown OS system Run program 1-8 if exists
+
+MCP Server
 
 ## Support
 

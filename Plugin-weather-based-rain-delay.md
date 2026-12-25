@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt, Vaclav Hrabe |
 | License | `GPL-3.0` |
@@ -85,6 +85,10 @@ Type  delay duration in hours (minimum is 0, maximum is 96 hours).
 * Status:
 Status window from the plugin.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `weather_based_rain_delay__status` with the `read` permission and empty arguments `{}`. Last rain detection/check, selected weather source and enabled state; no weather request or rain-delay change. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -94,6 +98,8 @@ When weather-based rain delay is enabled, the weather will be checked for rain e
 This plug-in is based on Philippe Larduinat (philippelt@users.sourceforge.net) - for NetAtmo.
 
 For OSPy ported Václav Hrabě (Thank you).
+
+MCP Server
 
 ## Support
 

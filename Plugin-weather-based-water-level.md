@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.2` |
+| Version | `1.1.3` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Rimco, Martin Pihrt |
 | License | `GPL-3.0` |
@@ -78,6 +78,10 @@ The crop coefficient describes the vegetation, irrigation efficiency accounts fo
 
 The plug-in declares network and system permissions, uses the shared OSPy worker lifecycle, removes its callback, footer and adjustment during shutdown, and reports its latest calculation through the Diagnostics health interface.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `weather_based_water_level__status` with the `read` permission and empty arguments `{}`. Last water-adjustment percentage, method, rain/water balance, daily calculation rows and missing/stale-data flags. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -113,6 +117,8 @@ After changing the method, the previous method result is removed immediately. If
 The calculation details page shows the inputs, factors and final result for the selected method.
 
 Author Rimco (Thank you).
+
+MCP Server
 
 ## Support
 

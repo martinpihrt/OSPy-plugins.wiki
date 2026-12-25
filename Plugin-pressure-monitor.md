@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.1` |
+| Version | `1.1.2` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -68,6 +68,10 @@ The hardware should be connected as follows:
 
 Recommend using optocoupler between GPIO and sensor. Visit [Martin Pihrt's blog](https://pihrt.com/clanky/moje-rapsberry-pi-zavlazovani-zahrady). for more information.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `pressure_monitor__status` with the `read` permission and empty arguments `{}`. Cached pressure-switch contact state, last sample and last safety shutdown; this is a contact, not an analog pressure measurement. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -81,6 +85,8 @@ If logging is enabled, a graph with measured data will be displayed at the botto
 Pressure sensor is connected to Raspberry Pi header
 
 On the main OSPy board by pihrt.com is already installed connector for this probe.
+
+MCP Server
 
 ### Related links and diagrams
 

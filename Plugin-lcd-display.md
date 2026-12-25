@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.2` |
+| Version | `1.0.3` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -66,6 +66,10 @@ If events occur in the system: restart, poweroff, update available, they will be
 [![](https://github.com/martinpihrt/OSPy-plugins/blob/master/plugins/lcd_display/static/images/pcf8574_map.png?raw=true)](https://github.com/martinpihrt/OSPy-plugins/blob/master/plugins/lcd_display/static/images/pcf8574_map.png)
 
 Visit [Martin Pihrt's blog](https://pihrt.com/clanky/arduino-uno-deska-i2c-lcd-16x2). for more information.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `lcd_display__status` with the `read` permission and empty arguments `{}`. Both cached LCD lines, blocked-update state, last write and I2C error timestamps. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## In-app help and settings notes
 
@@ -170,6 +174,8 @@ The hardware should be connected as follows (LCD board by pihrt.com).
 The LCD 1602 IIC with PCF8574
 
 PCF8574 address map
+
+MCP Server
 
 ### Related links and diagrams
 

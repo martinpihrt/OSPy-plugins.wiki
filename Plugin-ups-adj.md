@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.5` |
+| Version | `1.0.7` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -30,6 +30,10 @@ Monitors mains power and can notify, shut down OSPy and switch off a UPS after a
 Tested in Python 3+
 
 The plug-in includes a `plugin.json` manifest and reports its worker, power-line input, automatic shutdown setting, countdown and delay, latest check and errors through the OSPy system health interface. The UPS shutdown output is returned low when the plug-in stops.
+
+#### MCP access
+
+With MCP Server enabled, version 1.0.6 registers `ups_adj__status` with `read` permission and no parameters. It returns cached mains status (`ok`, `fault` or `unknown`), monitoring and worker state, automatic shutdown setting, countdown in seconds, configured delay in minutes, measurement validity and the age/time of the last check. Unobserved, disabled, failed or stale (older than 30 seconds) readings return `unknown` and no countdown. It neither reads GPIO directly nor changes outputs or configuration. The plug-in has no battery charge measurement. Refresh or reconnect the MCP client after updating to discover the new tool.
 
 UPS Uninterruptible Power Supply (Source) This plugin checked power line for system. If a power-line fault lasts for the configured time, the plug-in can send an E-mail and automatically shut down the system and UPS.</p>
 
@@ -68,6 +72,10 @@ The hardware should be connected as follows:
 
 Recommend using optocoupler between GPIO and UPS. Visit [Martin Pihrt's blog](https://pihrt.com/clanky/moje-rapsberry-pi-zavlazovani-zahrady). for more information.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `ups_adj__status` with the `read` permission and empty arguments `{}`. Mains state, shutdown countdown and monitoring/freshness state. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -85,6 +93,8 @@ If logging is enabled, a graph with measured data will be displayed at the botto
 Voltage input is connected to Raspberry Pi header
 
 On the main OSPy board by pihrt.com is already installed connector for this input probe and output pulse.
+
+MCP Server
 
 ### Related links and diagrams
 

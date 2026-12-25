@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -75,6 +75,10 @@ Without limits Day filter Month filter Year filter
 * Status:
 Status window from the plugin.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `ping_monitor__status` with the `read` permission and empty arguments `{}`. All three cached server reachability flags and last polling/error timestamps; no new pings or restart. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -84,6 +88,8 @@ This extension allows you to ping addresses. All pings are recorded in a file (a
 The log file (pings) can be sent by E-mail after a certain time. At the same time, we can restart the device after a certain number of unsuccessful attempts
 
 If logging is enabled, a graph with measured data will be displayed at the bottom of the screen
+
+MCP Server
 
 ## Support
 

@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.6` |
+| Version | `1.1.7` |
 | Category | [Notifications and remote communication](Plugin-Catalog#notifications-and-remote-communication) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -98,6 +98,10 @@ This extension also sends some statuses from other extensions (if they are insta
 
 Systém 2021-07-10 18:11:33 Ukončené zalévání Program: Jednorázový Stanice: Ventilátor sklep Čas startu: 2021-07-10 18:11:29 Trvání: 00:04 Voda Množství vody v zásobníku: Úroveň: 192 cm (72 %), Ping: 211 cm, Objem: 1448.25 litrů Čítač spotřeby vody Měřeno od dne: 2021-04-01 10:18:10, Hlavní stanice: 56.97 m3, Druhá hlavní stanice: 0.0 Litr Teplota DS1-DS6 SKLEP: 20.0 C BAZÉN: 21.0 C BOJLER: 59.3 C UVNITŘ: 21.6 C STUDNA: 15.0 C VENKU: 31.0 C Snímače S1: 21.3 C S2: Kontakt spojený S3: 68 cm (100 %)
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `email_notifications_ssl__status` with the `read` permission and empty arguments `{}`. Mail worker availability, connected signals and last delivery/error timestamps; no messages or credentials. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -179,6 +183,8 @@ If there is no Internet connection, save and send it later.
 Status window from the plugin.
 
 This extension also sends some statuses from other extensions (if they are installed on the system). For example temperature, flow...
+
+MCP Server
 
 ## Support
 

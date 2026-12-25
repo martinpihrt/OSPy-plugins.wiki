@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Utilities and development examples](Plugin-Catalog#utilities-and-development-examples) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -65,6 +65,10 @@ The plug-in includes an OSPy `plugin.json` manifest and implements `health()`. S
 * signal('core_30_sec_tick')<br>
 * signal('air_temp_humi_plugin_update')<br>
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `signaling_examples__status` with the `read` permission and empty arguments `{}`. Last observed signal name and count of connected signal handlers. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -72,6 +76,8 @@ The following notes are generated from the help page shipped with this plug-in. 
 This is Example signal plugin provides functions triggered by signals from core program.
 
 Example signals
+
+MCP Server
 
 ## Support
 

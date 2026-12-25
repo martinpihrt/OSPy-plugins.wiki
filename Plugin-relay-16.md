@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -54,6 +54,10 @@ LOW = Station is ON (Output set to 0V), Station OFF (Output set to 3.3V) HIGH = 
 Status window from the plugin. Example: Relay 16 plug-in: 2018-06-06 10:35:08 3 Outputs set. Relay 16 plug-in: Possible GPIO [22,24,26,32,36,38,40,21,23,29,31,33,35,37,18,19]. Relay 16 plug-in: 2018-06-06 10:35:08 Setings Relay Output 22 to HIGH (Station 1 ON). Relay 16 plug-in: 2018-06-06 10:35:28 Setings Relay Output 22 to LOW  (Station 1 OFF).
 
 Visit [Martin Pihrt's blog](https://pihrt.com). for more information.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `relay_16__status` with the `read` permission and empty arguments `{}`. Configured relay count/polarity, station activation states, active relay count and hardware-ready flag; no GPIO reads/writes. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## In-app help and settings notes
 
@@ -124,6 +128,8 @@ Relay 16 plug-in: Possible GPIO [22,24,26,32,36,38,40,21,23,29,31,33,35,37,18,19
 Relay 16 plug-in: 2018-06-06 10:35:08 Setings Relay Output 22 to HIGH (Station 1 ON).
 
 Relay 16 plug-in: 2018-06-06 10:35:28 Setings Relay Output 22 to LOW  (Station 1 OFF).
+
+MCP Server
 
 ### Related links and diagrams
 

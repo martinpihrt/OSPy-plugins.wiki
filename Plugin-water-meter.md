@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.2.1` |
+| Version | `1.2.2` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -54,6 +54,10 @@ The mobile API provides a status summary, live cards for `l/s`, `l/min`, current
 
 The PCF8583 count is read explicitly from registers `0x01–0x03`. If setup or a measurement fails, the plug-in closes the bus, retries initialization automatically and shows the current I2C error on the overview instead of silently remaining at zero. Saving settings requests a safe counter reinitialization in the worker thread.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `water_meter__status` with the `read` permission and empty arguments `{}`. Flow in L/s and L/min, minute/hour/total liters, raw pulses, measurement time and error/validity state; no I2C polling. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -83,6 +87,8 @@ Without input amplifier and comparator
 With input amplifier and comparator
 
 Wiring diagram
+
+MCP Server
 
 ### Related links and diagrams
 

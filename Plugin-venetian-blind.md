@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.2.8` |
+| Version | `1.2.9` |
 | Category | [Energy and building control](Plugin-Catalog#energy-and-building-control) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -79,6 +79,10 @@ OSPy retains the last Run-Now program object after its final interval has ended.
 
 * Command for read status: Defines a custom status address such as `http://192.168.88.213/status`.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `venetian_blind__status` with the `read` permission and empty arguments `{}`. Per-blind cached reachable/position/movement states and wind/temperature automation status; no blind URLs or control. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -134,6 +138,8 @@ From the status, this extension processes these returned keys
 View of the relay and its connection
 
 Screen from Shelly installed device
+
+MCP Server
 
 ### Related links and diagrams
 

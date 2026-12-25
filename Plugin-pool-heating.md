@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -85,6 +85,10 @@ Status window from the plugin.
 
 Visit [Martin Pihrt's blog](https://pihrt.com/clanky/moje-raspberry-pi-plugin-ospy-mereni-teploty-pomoci-ds18b20). for more information HW board with DS18B20 probe.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `pool_heating__status` with the `read` permission and empty arguments `{}`. Pool and solar temperatures in Celsius, regulation state and safety-shutdown flag. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -100,6 +104,8 @@ Simply put, if the temperature is higher and it takes xxmin then it means that t
 All temperatures is in
 
 Or in OSPy sensors as well also in
+
+MCP Server
 
 ## Support
 

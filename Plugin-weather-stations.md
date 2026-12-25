@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Weather, climate and environmental sensors](Plugin-Catalog#weather-climate-and-environmental-sensors) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -82,6 +82,10 @@ Same setting as in temperature.
 ##### This part needs correct setuped OSPy sensors
 Same setting as in temperature.
 
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `weather_stations__status` with the `read` permission and empty arguments `{}`. Configured channels with cached source snapshots and native OSPy sensor values. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+
 ## In-app help and settings notes
 
 The following notes are generated from the help page shipped with this plug-in. Field names are also explained directly in the OSPy settings page.
@@ -153,6 +157,8 @@ This part needs correct setuped OSPy sensors
 Example canvas mode
 
 Example text mode
+
+MCP Server
 
 ### Related links and diagrams
 

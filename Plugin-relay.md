@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Rimco |
 | License | `GPL-3.0` |
@@ -37,6 +37,10 @@ The hardware should be connected as follows:
 <a href="https://github.com/martinpihrt/OSPy-plugins/blob/master/plugins/relay/static/images/schematics.png"><img src="https://raw.githubusercontent.com/martinpihrt/OSPy-plugins/master/plugins/relay/static/images/schematics.png" width="100%"></a>
 
 Example use relay test plugin: Control Your garage door from OSPy webpages.
+
+#### MCP read access
+
+Activate this plugin together with MCP Server to expose `relay__status` with the `read` permission and empty arguments `{}`. Cached relay output and whether the relay test is running; does not activate the relay. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
 
 ## Support
 
