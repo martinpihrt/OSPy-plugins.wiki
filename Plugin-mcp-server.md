@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.7` |
+| Version | `1.1.8` |
 | Category | [Automation and integrations](Plugin-Catalog#automation-and-integrations) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -212,6 +212,8 @@ In **OAuth connections**, revoke a grant to invalidate subsequent access and ren
 
 Since 1.1.2, each enabled OAuth connection has Read, Control and Configure switches and a **Save permissions** button. Saving an unchanged selection is a no-op. Saving a different selection invalidates the old access and refresh tokens immediately, while retaining the registered OAuth client. The row displays the requested permissions and **Reauthorization required**. Reconnect the application (in ChatGPT, use the existing plugin's connection settings) to start a new OAuth authorization; the same administrator must review and explicitly approve the new consent. OSPy cannot initiate ChatGPT's reconnect on its behalf. If the client requests all selected scopes, the consent preselects only those scopes, and can never grant more than that selection. If it does not request all of them, approval is blocked until the client requests them or the administrator edits the selection. The request expires after 24 hours or the old grant's expiry, whichever is earlier. On success a new grant and token family replace the revoked one; old tokens remain invalid. Revoking a pending row cancels the request. The client registration is retained and other grants, fixed Bearer tokens and their permissions are unaffected. A client may elect to register again on reconnect; a new client ID requires ordinary explicit consent and does not inherit the previous client's requested selection.
 
+Since 1.1.8, automatic client registration without a scope returns `read control configure` as the available client capabilities. This registration does not grant access or issue a token. If the client uses that returned list for authorization, OSPy offers all three switches and selects only Read by default. The token receives only the permissions explicitly approved by the administrator. An explicit `scope=read` request stays read only. Existing clients and tokens are not expanded. A client retaining the old registration or an explicit read-only configuration must refresh its OAuth settings or perform a fresh registration; changing fixed-token clients in OSPy does not change OAuth requests. The generated ChatGPT App-backed plugin manifest containing `apps: "./.app.json"` is only a reference to its App connection, not the OAuth configuration; adding `baseScopes` to that manifest is not this fix.
+
 The protected resource metadata advertises all three supported scopes, and the initial HTTP authentication challenge does not force the `read` scope. New authorizations still select only Read by default; extra permissions require explicit consent. Editing an existing connection also allows that registered client to request all advertised scopes, without extending any issued token. Refresh the client's MCP tool discovery after its OAuth authorization succeeds. The exact reconnect and discovery flow depends on the client.
 
 OAuth grants, registered clients and hashed authorization/access/refresh credentials share the existing `ospy/data/mcp/mcp.sqlite3` database. Fixed tokens remain recoverable for the requested show/copy feature; OAuth tokens are never displayed. Registered confidential-client secrets are protected by database permissions and backups. System backup includes the OAuth tables with the existing credential snapshot. Restore brings back the saved grant/revocation state, so protect backups and revoke connections when appropriate.
@@ -275,6 +277,8 @@ The listener itself uses HTTP. For remote access, use an HTTPS reverse proxy or 
 Cloudflare Tunnel can route the public /mcp path to the loopback listener. Preserve the public Host or allow the exact rewritten value. Cloudflare Access requires additional client support and does not replace MCP authentication. The plugin does not automatically trust forwarded address headers; permissions come only from the client token.
 
 ### ChatGPT with OAuth
+
+Automatic registration offers all supported permissions. Only Read is selected by default on the consent page.
 
 OAuth is optional and disabled by default. Fixed Bearer tokens for Codex continue to work. Install the companion OSPy login and discovery update, configure an administrator password and complete initial setup before enabling OAuth. Passwordless access cannot authorize clients.
 
