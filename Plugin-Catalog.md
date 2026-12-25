@@ -50,7 +50,7 @@ This catalog contains all 66 official OSPy plug-ins. Select a name for its purpo
 | --- | --- | --- |
 | [Automation Rules](Plugin-automation-rules) | `1.1.6` | Builds graphical AND/OR rules over cached provider and OSPy values, sends detailed notifications and optionally performs guarded control actions with incident locking. |
 | [Home Assistant](Plugin-mqtt-home-assistant) | `1.0.3` | Publishes OSPy devices, controls and sensor values through Home Assistant MQTT Discovery. |
-| [MCP Server](Plugin-mcp-server) | `1.1.6` | Provides authenticated Streamable HTTP MCP tools for OSPy diagnostics, bounded irrigation control and explicit plugin integrations. |
+| [MCP Server](Plugin-mcp-server) | `1.1.7` | Provides authenticated Streamable HTTP MCP tools for OSPy diagnostics, bounded irrigation control and explicit plugin integrations. |
 | [MQTT](Plugin-mqtt) | `1.0.3` | Shared MQTT client, status publishing and remote OSPy control. |
 | [Remote FTP Control](Plugin-remote-ftp-control) | `1.0.2` | Exchanges command and status files through FTP for legacy remote control of OSPy. |
 | [RS485 Communication](Plugin-rs485-communication) | `1.0.5` | Provides a central RS485 worker and FIFO rs485_queue for OSPy plug-ins, with Waveshare CH343G auto-detection, status monitoring and adapter testing. |
