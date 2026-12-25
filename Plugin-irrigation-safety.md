@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -54,9 +54,9 @@ Version 1.0.0 provides:
 
 If a confirmed fault occurs in Active protection, output shutdown is executed before e-mail or push delivery. A notification outage therefore cannot delay valve or pump shutdown.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `irrigation_safety__status` with the `read` permission and empty arguments `{}`. Protection mode, flow, pressure, tank level, active stations, expected flow range, bypass and incident states. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -105,8 +105,6 @@ Temporary bypass suppresses control actions for a bounded time but keeps monitor
 E-mail uses the running E-mail Notifications SSL or E-mail Notifications plug-in. Mobile push uses OSPy Mobile API push delivery and its Automation notification category. Delivery runs outside the safety evaluation worker.
 
 The overview reloads current measurements, stations, learning progress, incidents and history in the background. The page does not need to be refreshed.
-
-MCP Server
 
 ## Support
 

@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -55,9 +55,9 @@ Status window from the plugin. Example: Relay 16 plug-in: 2018-06-06 10:35:08 3 
 
 Visit [Martin Pihrt's blog](https://pihrt.com). for more information.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `relay_16__status` with the `read` permission and empty arguments `{}`. Configured relay count/polarity, station activation states, active relay count and hardware-ready flag; no GPIO reads/writes. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -128,8 +128,6 @@ Relay 16 plug-in: Possible GPIO [22,24,26,32,36,38,40,21,23,29,31,33,35,37,18,19
 Relay 16 plug-in: 2018-06-06 10:35:08 Setings Relay Output 22 to HIGH (Station 1 ON).
 
 Relay 16 plug-in: 2018-06-06 10:35:28 Setings Relay Output 22 to LOW  (Station 1 OFF).
-
-MCP Server
 
 ### Related links and diagrams
 

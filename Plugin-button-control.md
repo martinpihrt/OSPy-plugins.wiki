@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -48,9 +48,9 @@ Run-now program 1 Run-now program 2 Run-now program 3 Run-now program 4 Run-now 
 * Status:
 Status window from the plugin.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `button_control__status` with the `read` permission and empty arguments `{}`. Button polling availability, last successful I2C poll and cached LED output bitmap. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -123,8 +123,6 @@ Note: the buttons must not have the same address as the LCD display. You must ch
 First stop
 
 First stop everything running and then start the program. If we want to start a new program and add it to the running ones, we will leave this option off.
-
-MCP Server
 
 ### Related links and diagrams
 

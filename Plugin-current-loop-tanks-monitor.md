@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.2` |
+| Version | `1.1.3` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -37,9 +37,9 @@ Version 1.1.1 adds an explicit Automation Rules provider action for safely stopp
 
 The plug-in includes an OSPy `plugin.json` manifest, registers its measurement worker with the shared plug-in runtime, uses the common stop signal, and implements `health()`. Diagnostics reports configured tanks, worker state, ADS1115 address, latest successful measurement, and I2C or ADC errors.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `current_loop_tanks_monitor__status` with the `read` permission and empty arguments `{}`. All four tank levels, percentages, volumes, ADC voltages and channel errors. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -96,8 +96,6 @@ It is powered by 24V directly from this board and does not need to connect any o
 Wiring diagram
 
 PCB
-
-MCP Server
 
 ### Related links and diagrams
 

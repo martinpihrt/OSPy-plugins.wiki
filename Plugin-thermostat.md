@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.6` |
+| Version | `1.1.7` |
 | Category | [Weather, climate and environmental sensors](Plugin-Catalog#weather-climate-and-environmental-sensors) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -91,9 +91,9 @@ Leave disabled for continuous operation. Enable it to run the thermostat only fr
 ### Note
 The plugin controls OSPy programs only. If you need to control a relay by URL, use an OSPy program together with the CLI Control plugin.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `thermostat__status` with the `read` permission and empty arguments `{}`. All zone temperatures and states, program mapping and heating-water temperature/condition. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -118,8 +118,6 @@ Each enabled thermostat must use a different OSPy program. Disabling or deleting
 Leave Limit operating time disabled for continuous operation. Enable it to run the thermostat only from the start time up to, but not including, the end time. Overnight windows such as 22:00 to 06:00 are supported, and the selected program is stopped when the operating window ends.
 
 Programs can then be used to control stations, CLI actions, or external relays such as Shelly devices.
-
-MCP Server
 
 ## Support
 

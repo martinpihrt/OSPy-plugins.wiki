@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.4` |
+| Version | `1.1.5` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -68,9 +68,9 @@ After pressing the test button, this extension will try to connect to the databa
 * Status:
 Status window from the plugin.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `database_connector__status` with the `read` permission and empty arguments `{}`. Connector availability, buffering state, queued command/byte counts and configured queue size limits. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -99,8 +99,6 @@ Package: Wind Speed Monitor
 For example, if we use saving to the database from the windmonitor extension, this extension will first create the windmonitor table (if it does not exist).
 
 max speed, actual speed
-
-MCP Server
 
 ### Related links and diagrams
 

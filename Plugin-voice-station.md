@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Notifications and remote communication](Plugin-Catalog#notifications-and-remote-communication) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -55,9 +55,9 @@ file must be in mp3 or wav format!
 
 Visit [Martin Pihrt's blog](https://pihrt.com). for more information.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `voice_station__status` with the `read` permission and empty arguments `{}`. Playback process state, last station/playback event and configured volume; does not play audio or expose queued announcements. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -74,8 +74,6 @@ If more than one station is activated in a row, the songs are added to the queue
 You can upload any song with any name in mp3 and wav format to the song directory.
 
 Unlike the "voice notification" package, this extension has no connection to the station scheduler (ie how the programs and the stations assigned in them are set up). In this extension, the song will be played whenever the station status changes, regardless of what event the status triggered (for example, manual mode, scheduler, or some other plugin...)
-
-MCP Server
 
 ## Support
 

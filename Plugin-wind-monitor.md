@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.2.5` |
+| Version | `1.2.6` |
 | Category | [Weather, climate and environmental sensors](Plugin-Catalog#weather-climate-and-environmental-sensors) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -132,15 +132,9 @@ For the RS485 source, connect the ZTS-3000-FSJT to the adapter with the correct 
 
 Sensor product page: [ZTS-3000-FSJT RS485 wind speed sensor](https://www.laskakit.cz/yoc-fs-cidlo-rychlosti-vetru-anemometr/?variantId=12676)
 
-#### Read-only MCP integration
+#### MCP integration
 
-Version 1.2.4 registers `wind_monitor__status` through the optional `mcp_register` hook when discovered by MCP Server. A client with `read` permission receives speed in `speed_mps` and `speed_kmh`, the configured display `value`/`unit`, historical maximum and its time, source, trend, sample time, age and validity. PCF8583 samples include raw pulses; RS485 samples include wind force when available. The tool exposes no control or configuration operation.
-
-The worker publishes a coherent cache only after accepting a complete measurement. MCP reads that cache without opening I2C, serial, database or history resources. `measured_at` is UTC ISO 8601 derived from the accepted sample, not the request time. Current speeds are null when disabled, stopped, not yet measured, stale beyond 30 seconds, faulted, rejected or invalid, or when the configured source differs from the cached sample's source. `last_value_mps`, maximum and sample diagnostics may remain available as historical data. A real measured zero is valid; the initial zero before any sample is not. Update both this plugin and MCP Server, then refresh discovery or reconnect the client.
-
-#### MCP read access
-
-Activate this plugin together with MCP Server to expose `wind_monitor__status` with the `read` permission and empty arguments `{}`. Wind speed, units, maxima, source, pulse/Beaufort readings and sample validity. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -187,10 +181,6 @@ Measurement diagnostic logging records the selected source and its raw data. For
 Decimal calibration and threshold values accept both a decimal point and a decimal comma.
 
 One meter per second equals 3.6 kilometers per hour. Measurement accuracy depends on the pulses-per-rotation and speed-per-rotation calibration.
-
-Read cached wind measurements with wind_monitor__status. The response includes m/s, km/h, maximum, source, timestamp and validity. Samples older than 30 seconds or failed measurements return null current speeds. MCP never accesses I2C or RS485.
-
-MCP Server
 
 ### Related links and diagrams
 

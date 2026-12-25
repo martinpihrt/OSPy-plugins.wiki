@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -37,9 +37,9 @@ The optional Check common web ports setting checks ports 80, 443, 8080 and 8081 
 
 The plug-in includes an OSPy `plugin.json` manifest, registers its scanning worker with the shared plug-in runtime, uses the common stop signal, and implements `health()`. A stop request is propagated into queued host checks so only the currently running, timeout-bounded commands need to finish. Diagnostics reports worker and scan state, network interface and range, last completed scan, device count, optional port checking, and the latest error.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `ip_scanner__status` with the `read` permission and empty arguments `{}`. Cached local network and discovered device IP/MAC/name/port inventory; does not launch a scan. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## Support
 

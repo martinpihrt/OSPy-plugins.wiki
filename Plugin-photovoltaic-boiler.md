@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Energy and building control](Plugin-Catalog#energy-and-building-control) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -64,9 +64,9 @@ Status window from the plugin.
 
 Visit [Martin Pihrt's blog](https://pihrt.com/clanky/moje-raspberry-pi-plugin-ospy-mereni-teploty-pomoci-ds18b20). for more information HW board with DS18B20 probe.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `photovoltaic_boiler__status` with the `read` permission and empty arguments `{}`. Cached boiler temperature in Celsius, regulation-enabled state, selected output and current regulation state. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -81,8 +81,6 @@ The boiler has its own thermostat with a set temperature to regulate the water t
 All temperatures is in
 
 Or in OSPy sensors as well also in
-
-MCP Server
 
 ## Support
 

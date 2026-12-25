@@ -8,106 +8,106 @@ This catalog contains all 66 official OSPy plug-ins. Select a name for its purpo
 
 | Plug-in | Version | What it does |
 | --- | --- | --- |
-| [Current Loop Tanks Monitor](Plugin-current-loop-tanks-monitor) | `1.1.2` | Monitors up to four water tanks through an ADS1115 and 4-20 mA pressure sensors. |
-| [Irrigation Safety](Plugin-irrigation-safety) | `1.0.1` | Monitors irrigation flow, pressure and tank level, learns station flow ranges and can stop outputs and disable the scheduler when a confirmed fault occurs. |
-| [Monthly Water Level](Plugin-monthly-water-level) | `1.0.2` | Applies a configurable irrigation percentage adjustment for each calendar month. |
-| [Pool Heating](Plugin-pool-heating) | `1.0.1` | Controls a pool circulation pump from pool and solar collector temperatures. |
-| [Pressure Monitor](Plugin-pressure-monitor) | `1.1.2` | Checks binary pipe pressure while the master station runs and can stop irrigation when pressure is missing. |
-| [Pressurizer](Plugin-pressurizer) | `1.0.1` | Pre-runs the master pump to build pressure before selected irrigation stations start. |
-| [Water Consumption Counter](Plugin-water-consumption-counter) | `1.2.8` | Estimates and reports water consumption from configured station flow rates and master-station runtime. |
-| [Water Meter](Plugin-water-meter) | `1.2.2` | Measures pulse-output water meters through a PCF8583 counter with live flow, history, CSV and optional SQL logging. |
-| [Water Tank Monitor](Plugin-tank-monitor) | `1.1.2` | Measures ultrasonic tank level and volume, blocks irrigation on low water and exposes tank provider actions. |
-| [Weather-based Rain Delay](Plugin-weather-based-rain-delay) | `1.0.1` | Sets OSPy rain delay from measured or Netatmo rainfall and configured weather thresholds. |
-| [Weather-based Water Level](Plugin-weather-based-water-level) | `1.1.3` | Calculates hourly OSPy water-level adjustment from weather balance, Zimmerman or evapotranspiration methods. |
-| [Weather-based Water Level Netatmo](Plugin-weather-based-water-level-netatmo) | `1.0.1` | Adjusts OSPy water level using rainfall history from a configured Netatmo rain module. |
+| [Current Loop Tanks Monitor](Plugin-current-loop-tanks-monitor) | `1.1.3` | Monitors up to four water tanks through an ADS1115 and 4-20 mA pressure sensors. |
+| [Irrigation Safety](Plugin-irrigation-safety) | `1.0.2` | Monitors irrigation flow, pressure and tank level, learns station flow ranges and can stop outputs and disable the scheduler when a confirmed fault occurs. |
+| [Monthly Water Level](Plugin-monthly-water-level) | `1.0.3` | Applies a configurable irrigation percentage adjustment for each calendar month. |
+| [Pool Heating](Plugin-pool-heating) | `1.0.2` | Controls a pool circulation pump from pool and solar collector temperatures. |
+| [Pressure Monitor](Plugin-pressure-monitor) | `1.1.3` | Checks binary pipe pressure while the master station runs and can stop irrigation when pressure is missing. |
+| [Pressurizer](Plugin-pressurizer) | `1.0.2` | Pre-runs the master pump to build pressure before selected irrigation stations start. |
+| [Water Consumption Counter](Plugin-water-consumption-counter) | `1.2.9` | Estimates and reports water consumption from configured station flow rates and master-station runtime. |
+| [Water Meter](Plugin-water-meter) | `1.2.3` | Measures pulse-output water meters through a PCF8583 counter with live flow, history, CSV and optional SQL logging. |
+| [Water Tank Monitor](Plugin-tank-monitor) | `1.1.3` | Measures ultrasonic tank level and volume, blocks irrigation on low water and exposes tank provider actions. |
+| [Weather-based Rain Delay](Plugin-weather-based-rain-delay) | `1.0.2` | Sets OSPy rain delay from measured or Netatmo rainfall and configured weather thresholds. |
+| [Weather-based Water Level](Plugin-weather-based-water-level) | `1.1.4` | Calculates hourly OSPy water-level adjustment from weather balance, Zimmerman or evapotranspiration methods. |
+| [Weather-based Water Level Netatmo](Plugin-weather-based-water-level-netatmo) | `1.0.2` | Adjusts OSPy water level using rainfall history from a configured Netatmo rain module. |
 
 ## Weather, climate and environmental sensors
 
 | Plug-in | Version | What it does |
 | --- | --- | --- |
-| [Air Temperature and Humidity Monitor](Plugin-air-temp-humi) | `1.0.9` | Monitors DHT temperature and humidity and optional DS18B20 sensors through an external I2C board. |
-| [Astro Sunrise and Sunset](Plugin-sunrise-and-sunset) | `1.0.7` | Calculates astronomical dawn, sunrise, noon, sunset and dusk times for OSPy programs and mobile clients. |
-| [CHMI](Plugin-chmi) | `1.0.8` | Downloads CHMI or SHMU radar data, detects local rain and optionally controls a hardware map. |
-| [Temperature Switch](Plugin-temperature-switch) | `1.0.1` | Starts and stops OSPy programs from configured temperature sources and hysteresis limits. |
-| [Thermostat](Plugin-thermostat) | `1.1.6` | Controls up to 20 OSPy programs from temperature sources, hysteresis limits, operating windows and a heating-water condition. |
-| [Weather Dashboard](Plugin-weather-dashboard) | `1.0.3` | Displays selected OSPy sensor and plug-in values as configurable gauges or text. |
-| [Weather Stations](Plugin-weather-stations) | `1.0.1` | Displays selected OSPy sensor and plug-in values as configurable gauges or text. |
-| [Wind Speed Monitor](Plugin-wind-monitor) | `1.2.5` | Measures wind through PCF8583 or Modbus sensors and can log, notify or run safety actions. |
+| [Air Temperature and Humidity Monitor](Plugin-air-temp-humi) | `1.0.10` | Monitors DHT temperature and humidity and optional DS18B20 sensors through an external I2C board. |
+| [Astro Sunrise and Sunset](Plugin-sunrise-and-sunset) | `1.0.8` | Calculates astronomical dawn, sunrise, noon, sunset and dusk times for OSPy programs and mobile clients. |
+| [CHMI](Plugin-chmi) | `1.0.9` | Downloads CHMI or SHMU radar data, detects local rain and optionally controls a hardware map. |
+| [Temperature Switch](Plugin-temperature-switch) | `1.0.2` | Starts and stops OSPy programs from configured temperature sources and hysteresis limits. |
+| [Thermostat](Plugin-thermostat) | `1.1.7` | Controls up to 20 OSPy programs from temperature sources, hysteresis limits, operating windows and a heating-water condition. |
+| [Weather Dashboard](Plugin-weather-dashboard) | `1.0.4` | Displays selected OSPy sensor and plug-in values as configurable gauges or text. |
+| [Weather Stations](Plugin-weather-stations) | `1.0.2` | Displays selected OSPy sensor and plug-in values as configurable gauges or text. |
+| [Wind Speed Monitor](Plugin-wind-monitor) | `1.2.6` | Measures wind through PCF8583 or Modbus sensors and can log, notify or run safety actions. |
 
 ## Energy and building control
 
 | Plug-in | Version | What it does |
 | --- | --- | --- |
-| [Door Opening](Plugin-door-opening) | `1.0.1` | Activates a selected OSPy station for a bounded door or gate opening interval. |
-| [Energy Meter](Plugin-energy-meter) | `1.0.8` | Monitors Shelly three-phase electricity meters and stores import, export, tariff, cost and solar calculations. |
-| [Photovoltaic Boiler](Plugin-photovoltaic-boiler) | `1.0.1` | Controls boiler heating between photovoltaic surplus and the public grid using configured temperature sources. |
-| [Shelly Cloud Integration](Plugin-shelly-cloud-integrator) | `1.0.10` | Loads and caches configured Shelly device states from the Shelly Cloud API for OSPy and other plug-ins. |
-| [Venetian Blind](Plugin-venetian-blind) | `1.2.9` | Controls configured Shelly or compatible blinds, including tilt positions, automation rules and mobile actions. |
+| [Door Opening](Plugin-door-opening) | `1.0.2` | Activates a selected OSPy station for a bounded door or gate opening interval. |
+| [Energy Meter](Plugin-energy-meter) | `1.0.9` | Monitors Shelly three-phase electricity meters and stores import, export, tariff, cost and solar calculations. |
+| [Photovoltaic Boiler](Plugin-photovoltaic-boiler) | `1.0.2` | Controls boiler heating between photovoltaic surplus and the public grid using configured temperature sources. |
+| [Shelly Cloud Integration](Plugin-shelly-cloud-integrator) | `1.0.11` | Loads and caches configured Shelly device states from the Shelly Cloud API for OSPy and other plug-ins. |
+| [Venetian Blind](Plugin-venetian-blind) | `1.2.10` | Controls configured Shelly or compatible blinds, including tilt positions, automation rules and mobile actions. |
 
 ## Automation and integrations
 
 | Plug-in | Version | What it does |
 | --- | --- | --- |
-| [Automation Rules](Plugin-automation-rules) | `1.1.5` | Builds graphical AND/OR rules over cached provider and OSPy values, sends detailed notifications and optionally performs guarded control actions with incident locking. |
-| [Home Assistant](Plugin-mqtt-home-assistant) | `1.0.2` | Publishes OSPy devices, controls and sensor values through Home Assistant MQTT Discovery. |
-| [MCP Server](Plugin-mcp-server) | `1.1.4` | Provides authenticated Streamable HTTP MCP tools for OSPy diagnostics, bounded irrigation control and explicit plugin integrations. |
-| [MQTT](Plugin-mqtt) | `1.0.2` | Shared MQTT client, status publishing and remote OSPy control. |
-| [Remote FTP Control](Plugin-remote-ftp-control) | `1.0.1` | Exchanges command and status files through FTP for legacy remote control of OSPy. |
-| [RS485 Communication](Plugin-rs485-communication) | `1.0.4` | Provides a central RS485 worker and FIFO rs485_queue for OSPy plug-ins, with Waveshare CH343G auto-detection, status monitoring and adapter testing. |
+| [Automation Rules](Plugin-automation-rules) | `1.1.6` | Builds graphical AND/OR rules over cached provider and OSPy values, sends detailed notifications and optionally performs guarded control actions with incident locking. |
+| [Home Assistant](Plugin-mqtt-home-assistant) | `1.0.3` | Publishes OSPy devices, controls and sensor values through Home Assistant MQTT Discovery. |
+| [MCP Server](Plugin-mcp-server) | `1.1.5` | Provides authenticated Streamable HTTP MCP tools for OSPy diagnostics, bounded irrigation control and explicit plugin integrations. |
+| [MQTT](Plugin-mqtt) | `1.0.3` | Shared MQTT client, status publishing and remote OSPy control. |
+| [Remote FTP Control](Plugin-remote-ftp-control) | `1.0.2` | Exchanges command and status files through FTP for legacy remote control of OSPy. |
+| [RS485 Communication](Plugin-rs485-communication) | `1.0.5` | Provides a central RS485 worker and FIFO rs485_queue for OSPy plug-ins, with Waveshare CH343G auto-detection, status monitoring and adapter testing. |
 
 ## Notifications and remote communication
 
 | Plug-in | Version | What it does |
 | --- | --- | --- |
-| [E-mail Notifications](Plugin-email-notifications) | `1.0.2` | Sends OSPy event notifications through a STARTTLS SMTP server with an optional retry queue. |
-| [E-mail Notifications SSL](Plugin-email-notifications-ssl) | `1.1.7` | Sends OSPy event and login notifications through SMTP over SSL with an optional retry queue. |
-| [E-mail Reader](Plugin-email-reader) | `1.0.1` | Reads authenticated IMAP commands and controls OSPy programs, stations and system functions. |
-| [Remote Notifications](Plugin-remote-notifications) | `1.0.1` | Sends OSPy status and event notifications to a configured remote PHP and SQL web service. |
-| [SMS Modem](Plugin-sms-adj) | `1.0.1` | Receives authorized SMS commands through a Gammu-compatible modem and returns OSPy status by SMS. |
-| [Telegram Bot](Plugin-telegram-bot) | `1.0.2` | Sends Telegram notifications and accepts a limited set of OSPy control commands from subscribed chats. |
-| [Voice Notification](Plugin-voice-notification) | `1.0.1` | Plays scheduled voice announcements before configured OSPy program and station events. |
-| [Voice Station](Plugin-voice-station) | `1.0.1` | Queues and plays audio when station outputs change, regardless of what triggered the station. |
+| [E-mail Notifications](Plugin-email-notifications) | `1.0.3` | Sends OSPy event notifications through a STARTTLS SMTP server with an optional retry queue. |
+| [E-mail Notifications SSL](Plugin-email-notifications-ssl) | `1.1.8` | Sends OSPy event and login notifications through SMTP over SSL with an optional retry queue. |
+| [E-mail Reader](Plugin-email-reader) | `1.0.2` | Reads authenticated IMAP commands and controls OSPy programs, stations and system functions. |
+| [Remote Notifications](Plugin-remote-notifications) | `1.0.2` | Sends OSPy status and event notifications to a configured remote PHP and SQL web service. |
+| [SMS Modem](Plugin-sms-adj) | `1.0.2` | Receives authorized SMS commands through a Gammu-compatible modem and returns OSPy status by SMS. |
+| [Telegram Bot](Plugin-telegram-bot) | `1.0.3` | Sends Telegram notifications and accepts a limited set of OSPy control commands from subscribed chats. |
+| [Voice Notification](Plugin-voice-notification) | `1.0.2` | Plays scheduled voice announcements before configured OSPy program and station events. |
+| [Voice Station](Plugin-voice-station) | `1.0.2` | Queues and plays audio when station outputs change, regardless of what triggered the station. |
 
 ## Hardware, displays and outputs
 
 | Plug-in | Version | What it does |
 | --- | --- | --- |
-| [Button Control](Plugin-button-control) | `1.0.1` | Controls OSPy functions through eight MCP23017 I2C buttons and indicator LEDs. |
-| [CLI Control](Plugin-cli-control) | `1.0.1` | Runs administrator-configured shell commands when OSPy station states change. |
-| [Direct 16 Relay Outputs](Plugin-relay-16) | `1.0.1` | Controls up to 16 direct Raspberry Pi GPIO relay outputs with configurable trigger polarity. |
-| [IP Cam](Plugin-ip-cam) | `1.0.1` | Downloads, caches and proxies JPEG, GIF and MJPEG images from IP cameras. |
-| [LCD Display](Plugin-lcd-display) | `1.0.3` | Displays OSPy status information on a 16x2 HD44780 LCD through a PCF8574 I2C expander. |
-| [Modbus Stations](Plugin-modbus-stations) | `1.0.1` | Controls OSPy station outputs through Modbus RTU serial relay boards. |
-| [Pulse Output Test](Plugin-pulse) | `1.0.1` | Pulses a selected OSPy station at 1 Hz for a bounded valve-location test. |
-| [Real Time and NTP time](Plugin-real-time) | `1.0.2` | Synchronizes system time with NTP and supported I2C real-time clocks. |
-| [Relay Test](Plugin-relay) | `1.0.1` | Runs a bounded test of the OSPy relay output. |
-| [UPS Monitor](Plugin-ups-adj) | `1.0.7` | Monitors mains power and can notify, shut down OSPy and switch off a UPS after a sustained outage. |
-| [Voltage and Temperature Monitor](Plugin-volt-temp-da) | `1.0.1` | Measures and logs voltages or LM35 temperatures through a PCF8591 I2C converter. |
-| [Webcam Monitor](Plugin-webcam) | `1.0.1` | Captures and serves snapshots from a Linux USB webcam using fswebcam. |
+| [Button Control](Plugin-button-control) | `1.0.2` | Controls OSPy functions through eight MCP23017 I2C buttons and indicator LEDs. |
+| [CLI Control](Plugin-cli-control) | `1.0.2` | Runs administrator-configured shell commands when OSPy station states change. |
+| [Direct 16 Relay Outputs](Plugin-relay-16) | `1.0.2` | Controls up to 16 direct Raspberry Pi GPIO relay outputs with configurable trigger polarity. |
+| [IP Cam](Plugin-ip-cam) | `1.0.2` | Downloads, caches and proxies JPEG, GIF and MJPEG images from IP cameras. |
+| [LCD Display](Plugin-lcd-display) | `1.0.4` | Displays OSPy status information on a 16x2 HD44780 LCD through a PCF8574 I2C expander. |
+| [Modbus Stations](Plugin-modbus-stations) | `1.0.2` | Controls OSPy station outputs through Modbus RTU serial relay boards. |
+| [Pulse Output Test](Plugin-pulse) | `1.0.2` | Pulses a selected OSPy station at 1 Hz for a bounded valve-location test. |
+| [Real Time and NTP time](Plugin-real-time) | `1.0.3` | Synchronizes system time with NTP and supported I2C real-time clocks. |
+| [Relay Test](Plugin-relay) | `1.0.2` | Runs a bounded test of the OSPy relay output. |
+| [UPS Monitor](Plugin-ups-adj) | `1.0.8` | Monitors mains power and can notify, shut down OSPy and switch off a UPS after a sustained outage. |
+| [Voltage and Temperature Monitor](Plugin-volt-temp-da) | `1.0.2` | Measures and logs voltages or LM35 temperatures through a PCF8591 I2C converter. |
+| [Webcam Monitor](Plugin-webcam) | `1.0.2` | Captures and serves snapshots from a Linux USB webcam using fswebcam. |
 
 ## Network, data and system maintenance
 
 | Plug-in | Version | What it does |
 | --- | --- | --- |
-| [Database Connector](Plugin-database-connector) | `1.1.4` | Provides shared MySQL access, backup and durable queued writes for OSPy plug-ins. |
-| [IP Scanner](Plugin-ip-scanner) | `1.0.1` | Scans the local network for devices, names, MAC addresses and common web services. |
-| [Linux System Updater](Plugin-linux-system-updater) | `1.0.1` | Checks and installs Debian Linux package updates on a schedule with live status, exclusions, SSL e-mail notices and optional reboot verification. |
-| [Network Ping Monitor](Plugin-network-ping-monitor) | `1.0.3` | Monitors three network targets through ICMP and optionally logs availability and latency. |
-| [OSPy package Backup](Plugin-ospy-backup) | `1.0.6` | Creates downloadable ZIP archives of installed plug-in data directories. |
-| [Ping Monitor](Plugin-ping-monitor) | `1.0.1` | Monitors host reachability, logs outages and can notify or restart a device after repeated failures. |
-| [Speed Monitor](Plugin-speed-monitor) | `1.0.1` | Measures and logs Internet ping, download and upload performance at scheduled intervals. |
-| [System Debug Information](Plugin-system-debug) | `1.0.2` | Displays, downloads and clears the OSPy technical debug log. |
-| [System Information](Plugin-system-info) | `1.0.2` | Displays operating-system, hardware, network, process, storage, USB, serial and optional I2C information. |
-| [System Update](Plugin-system-update) | `1.2.10` | Checks, installs and safely rolls back OSPy updates from stable or beta Git branches with backup and watchdog protection. |
-| [System Watchdog](Plugin-system-watchdog) | `1.0.1` | Configures and monitors the Raspberry Pi hardware watchdog to recover from system lockups. |
-| [Usage Statistics](Plugin-usage-statistics) | `1.0.2` | Downloads and displays anonymized public OSPy usage statistics. |
+| [Database Connector](Plugin-database-connector) | `1.1.5` | Provides shared MySQL access, backup and durable queued writes for OSPy plug-ins. |
+| [IP Scanner](Plugin-ip-scanner) | `1.0.2` | Scans the local network for devices, names, MAC addresses and common web services. |
+| [Linux System Updater](Plugin-linux-system-updater) | `1.0.2` | Checks and installs Debian Linux package updates on a schedule with live status, exclusions, SSL e-mail notices and optional reboot verification. |
+| [Network Ping Monitor](Plugin-network-ping-monitor) | `1.0.4` | Monitors three network targets through ICMP and optionally logs availability and latency. |
+| [OSPy package Backup](Plugin-ospy-backup) | `1.0.7` | Creates downloadable ZIP archives of installed plug-in data directories. |
+| [Ping Monitor](Plugin-ping-monitor) | `1.0.2` | Monitors host reachability, logs outages and can notify or restart a device after repeated failures. |
+| [Speed Monitor](Plugin-speed-monitor) | `1.0.2` | Measures and logs Internet ping, download and upload performance at scheduled intervals. |
+| [System Debug Information](Plugin-system-debug) | `1.0.3` | Displays, downloads and clears the OSPy technical debug log. |
+| [System Information](Plugin-system-info) | `1.0.3` | Displays operating-system, hardware, network, process, storage, USB, serial and optional I2C information. |
+| [System Update](Plugin-system-update) | `1.2.11` | Checks, installs and safely rolls back OSPy updates from stable or beta Git branches with backup and watchdog protection. |
+| [System Watchdog](Plugin-system-watchdog) | `1.0.2` | Configures and monitors the Raspberry Pi hardware watchdog to recover from system lockups. |
+| [Usage Statistics](Plugin-usage-statistics) | `1.0.3` | Downloads and displays anonymized public OSPy usage statistics. |
 
 ## Utilities and development examples
 
 | Plug-in | Version | What it does |
 | --- | --- | --- |
-| [Label Maker](Plugin-labelmaker) | `1.0.1` | Generates EAN13 barcodes and configurable QR code images. |
-| [Proto](Plugin-proto) | `1.0.1` | Provides a minimal working example and starting point for developing OSPy plug-ins. |
-| [Signaling Examples](Plugin-signaling-examples) | `1.0.1` | Demonstrates OSPy and plug-in signal subscriptions and records received events. |
+| [Label Maker](Plugin-labelmaker) | `1.0.2` | Generates EAN13 barcodes and configurable QR code images. |
+| [Proto](Plugin-proto) | `1.0.2` | Provides a minimal working example and starting point for developing OSPy plug-ins. |
+| [Signaling Examples](Plugin-signaling-examples) | `1.0.2` | Demonstrates OSPy and plug-in signal subscriptions and records received events. |
 
 [Back to the documentation home](Home)

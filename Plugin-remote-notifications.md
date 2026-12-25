@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Notifications and remote communication](Plugin-Catalog#notifications-and-remote-communication) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -61,9 +61,9 @@ Note: For this plugin we need a public web server with PHP support and access to
 * in file connect.php we type:
 server="address SQL server" user="user name SQL server" pass="password SQL server" db="ospy" name of table on the SQL server
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `remote_notifications__status` with the `read` permission and empty arguments `{}`. Worker availability and last send/check/error timestamps; no destination credentials or response body. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -124,8 +124,6 @@ In file save.php we type own API key same as use this plugin.
 - pass="password SQL server"
 
 - db="ospy" name of table on the SQL server
-
-MCP Server
 
 ### Related links and diagrams
 

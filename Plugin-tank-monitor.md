@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.1.2` |
+| Version | `1.1.3` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -116,9 +116,9 @@ The hardware should be connected as follows:
 
 Visit [Martin Pihrt's blog](https://pihrt.com/clanky/moje-raspberry-pi-plugin-ospy-vlhkost-pudy-a-mozstvi-vody-v-tankua). for more information.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `tank_monitor__status` with the `read` permission and empty arguments `{}`. Cached ultrasonic tank level, fill percentage, volume, distance and recorded minimum/maximum levels. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -173,8 +173,6 @@ I have tested the connection using a 15m cable, which is not shielded (there is 
 non-waterproof parallax module. Measuring range: 3-300 cm.
 
 Example parallax.com
-
-MCP Server
 
 ### Related links and diagrams
 

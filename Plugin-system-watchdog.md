@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -72,9 +72,9 @@ Set the schedule priority for realtime mode.
 
 For test type in command (ex: via Putty): : (){ :|:& };:
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `system_watchdog__status` with the `read` permission and empty arguments `{}`. Cached watchdog package/service state and last service-check/error timestamps; does not change the service. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -89,8 +89,6 @@ in extreme cases this can result in file-system damage that could prevent the Ra
 cause of the problem rather than fight the symptoms. The watchdog daemon will send /dev/watchdog a heartbeat every 4 seconds. If /dev/watchdog does not
 
 receive this signal it will brute-force restart your Raspberry Pi. This plugin needs Watchdog. If it is not installed, use the Install Watchdog button on the plug-in page.
-
-MCP Server
 
 ## Support
 

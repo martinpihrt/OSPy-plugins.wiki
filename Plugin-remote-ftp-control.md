@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Automation and integrations](Plugin-Catalog#automation-and-integrations) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -59,9 +59,9 @@ Status window from the plug-in. ex: FTP connection established. FTP received dat
   <a href="https://github.com/martinpihrt/OSPy-plugins/blob/master/plugins/remote_ftp_control/static/images/web.png"><img src="https://raw.githubusercontent.com/martinpihrt/OSPy-plugins/master/plugins/remote_ftp_control/static/images/web.png" width="100%"></a>
 * On the WEB server use .htaccess and .htpasswd files for secured login for your OSPy control.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `remote_ftp_control__status` with the `read` permission and empty arguments `{}`. Cached FTP connection and last transfer/error timestamps; no FTP location, credentials or remote commands. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -112,8 +112,6 @@ Download PHP for Remote FTP Control.zip files from github
 - On the WEB server we places files as in imagge
 
 - On the WEB server use .htaccess and .htpasswd files for secured login for your OSPy control
-
-MCP Server
 
 ### Related links and diagrams
 

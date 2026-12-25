@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -69,9 +69,9 @@ Status window from the plugin.
 
 Visit [Martin Pihrt blog](https://pihrt.com). for more information.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `pressurizer__status` with the `read` permission and empty arguments `{}`. Cached pressurizer relay state and last check/activation/error timestamps. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -86,8 +86,6 @@ This plugin requires setting master station to enabled. Setup this in options! A
 The set "Run time" of the main station must not be longer than the set time before switching on the stations.
 
 Example: "Pre station run time" = 10 sec, "Run time" = max 10 seconds!
-
-MCP Server
 
 ## Support
 

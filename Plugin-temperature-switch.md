@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Weather, climate and environmental sensors](Plugin-Catalog#weather-climate-and-environmental-sensors) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -61,9 +61,9 @@ Status window from the plugin.
 
 Visit [Martin Pihrt's blog](https://pihrt.com/clanky/moje-raspberry-pi-plugin-ospy-mereni-teploty-pomoci-ds18b20). for more information HW board with DS18B20 probe.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `temperature_switch__status` with the `read` permission and empty arguments `{}`. All cached DS probe temperatures in Celsius, source availability and last read/error timestamps. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -72,8 +72,6 @@ The following notes are generated from the help page shipped with this plug-in. 
 This plugin needs enabled and corect setup the Air Temperature and Humidity Monitor. Allows regulation from DS18B20 sensors connected to the external hardware board
 
 All temperatures is in degree Celsia.
-
-MCP Server
 
 ## Support
 

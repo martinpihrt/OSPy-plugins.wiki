@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -78,9 +78,9 @@ After a successful update, optional restart uses OSPy's `helpers.reboot()`. Befo
 
 The regression tests exercise scheduling, monthly edge cases, APT output parsing, exact exclusions, package-name validation, safe command construction, transaction inspection, manifest metadata and documentation. Commands that would modify Linux are mocked or tested as pure argument construction; the automated suite never runs a real update or reboot.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `linux_system_updater__status` with the `read` permission and empty arguments `{}`. Cached package-update phase, last/next check, last update and reboot-required flag; no execution or package output. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -123,8 +123,6 @@ If restart after update is enabled, OSPy uses its system reboot helper. A persis
 ### Live status
 
 The page refreshes its protected JSON status automatically. It shows the active stage, available packages, pending deadline, restart requirement and a bounded tail of APT output without requiring a page refresh.
-
-MCP Server
 
 ## Support
 

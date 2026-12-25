@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.3` |
+| Version | `1.0.4` |
 | Category | [Weather, climate and environmental sensors](Plugin-Catalog#weather-climate-and-environmental-sensors) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -111,9 +111,9 @@ Reads cached Shelly values without starting another network request. Shelly Pro 
 ### Using the dashboard
 After changing settings press Submit to save all gauges. Open the dashboard page to view the configured values. Values are refreshed automatically.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `weather_dashboard__status` with the `read` permission and empty arguments `{}`. Configured gauges with cached source snapshots and native OSPy sensor values. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -246,8 +246,6 @@ After saving, open the dashboard page to view the configured gauges. Values are 
 Mobile application
 
 The mobile application uses the configured canvas or text mode. Native round meters keep each gauge minimum, maximum, tick labels and red, blue and green limits, and enabled gauges are displayed below each other. Expanded operating data refreshes automatically.
-
-MCP Server
 
 ## Support
 

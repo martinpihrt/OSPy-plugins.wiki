@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.3` |
+| Version | `1.0.4` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -41,9 +41,9 @@ Activate this extension use for ping testing.
 * Status:
 Status window from the plugin.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `network_ping_monitor__status` with the `read` permission and empty arguments `{}`. All three cached reachability flags, RTTs in milliseconds, server labels/IPs and last-change times; no new pings. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -52,8 +52,6 @@ The following notes are generated from the help page shipped with this plug-in. 
 This extension allows you to ping addresses in network.
 
 The ping function uses the "pythonping" code by Alessandro Maggio.
-
-MCP Server
 
 ## Support
 

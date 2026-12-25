@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -52,9 +52,9 @@ The plug-in includes an OSPy `plugin.json` manifest, registers the pulse worker 
 The hardware should be connected as follows:
 <a href="https://github.com/martinpihrt/OSPy-plugins/blob/master/plugins/pulse/static/images/schematics.png"><img src="https://raw.githubusercontent.com/martinpihrt/OSPy-plugins/master/plugins/pulse/static/images/schematics.png" width="100%"></a>
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `pulse__status` with the `read` permission and empty arguments `{}`. Selected pulse-test output, configured duration and whether a test is running; does not start a test. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -67,8 +67,6 @@ On the main OSPy board by pihrt.com is outputs connected via shift registers.
 Shift registers switch transistor arrays.
 
 Transistor arrays switch relay for outputs.
-
-MCP Server
 
 ### Related links and diagrams
 

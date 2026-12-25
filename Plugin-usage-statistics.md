@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.2` |
+| Version | `1.0.3` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -37,9 +37,9 @@ Your specific anonymous ID in table on the server.
 
 The plug-in includes an OSPy `plugin.json` manifest, registers its refresh worker with the shared plug-in runtime, uses the common stop signal, and implements `health()`. Diagnostics reports worker state, source URL, record count, and the last successful refresh.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `usage_statistics__status` with the `read` permission and empty arguments `{}`. Last public-statistics download state, timestamp and record count; no installation identifiers or network request. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## Support
 

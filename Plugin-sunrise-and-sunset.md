@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.7` |
+| Version | `1.0.8` |
 | Category | [Weather, climate and environmental sensors](Plugin-Catalog#weather-climate-and-environmental-sensors) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -83,9 +83,9 @@ Status window from the plugin.
 ### Script injection
 Plugin adds display of sunrise and sunset times in the homepage schedule (javascript injection). https://github.com/martinpihrt/OSPy-plugins/tree/master/plugins/sunrise_and_sunset/static/images/sun_home.png
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `sunrise_and_sunset__status` with the `read` permission and empty arguments `{}`. Cached sunrise/sunset, last calculation and number of scheduled programs. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -196,8 +196,6 @@ Dependencies
 Astral has one required external Python dependency on pytz.
 
 Astral on the Github
-
-MCP Server
 
 ### Related links and diagrams
 

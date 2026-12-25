@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.2` |
+| Version | `1.0.3` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -33,9 +33,9 @@ This plugin prints all available system information.
 
 The plug-in includes an OSPy `plugin.json` manifest and implements `health()`. Diagnostics reports whether the optional I2C, `lsusb`, and process-list data sources are available. Missing optional sources do not prevent the main system information page from opening.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `system_info__status` with the `read` permission and empty arguments `{}`. System name, release, machine architecture and Python version; no I2C scan or OS commands. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## Support
 

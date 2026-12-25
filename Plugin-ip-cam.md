@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Hardware, displays and outputs](Plugin-Catalog#hardware-displays-and-outputs) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -124,9 +124,9 @@ The main page has a **Snapshots** button. This page lists cached `N.jpg` snapsho
 
 The MJPEG stream is proxied through OSPy so the camera username and password are not embedded in the browser image URL.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `ip_cam__status` with the `read` permission and empty arguments `{}`. Per-camera configured state, last download, HTTP status, response time, resolution, image size and success/error counts; no URLs, credentials or images. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -189,8 +189,6 @@ A GIF is created from successful JPEG downloads. If it contains fewer frames tha
 Safe stream proxy
 
 MJPEG streams are proxied through OSPy so the camera username and password are not embedded in the browser URL.
-
-MCP Server
 
 ## Support
 

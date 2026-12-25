@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.2.10` |
+| Version | `1.2.11` |
 | Category | [Network, data and system maintenance](Plugin-Catalog#network-data-and-system-maintenance) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -53,9 +53,9 @@ Show data from plugin in footer on home page.
 * Status:
 Status window from the plugin, including the exact current and target commits and the latest verified stable release.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `system_update__status` with the `read` permission and empty arguments `{}`. Cached update channel, current/target revision, available-update flag, last check/update/rollback; does not contact GitHub or update. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -112,8 +112,6 @@ Show data from plugin in footer on home page.
 - Status
 
 Status window from the plugin.
-
-MCP Server
 
 ## Support
 

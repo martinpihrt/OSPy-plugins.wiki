@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.2` |
+| Version | `1.0.3` |
 | Category | [Automation and integrations](Plugin-Catalog#automation-and-integrations) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -116,9 +116,9 @@ There are a total of 8 physical stations. On the secondary OSPy system, set a to
 
 More information can be found in the help directly in the plugin (help button)
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `mqtt__status` with the `read` permission and empty arguments `{}`. Cached broker connection flag, station states and last connection/publish/error timestamps; no broker credentials or payloads. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -217,8 +217,6 @@ QoS Publisher
 1: at least once. Will send a message at least once as long as an acknowledgement is received or the command to end the transmission is received.
 
 2: exactly once. Will only send a message once.
-
-MCP Server
 
 ### Related links and diagrams
 

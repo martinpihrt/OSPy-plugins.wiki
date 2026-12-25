@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.1` |
+| Version | `1.0.2` |
 | Category | [Notifications and remote communication](Plugin-Catalog#notifications-and-remote-communication) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -141,9 +141,9 @@ send_wind
 * Selecting command xx:
 Sending command in  message body E-mail for run  via selecting. Reboot OS system, Shutdown OS system, Run program 1-8 if exists.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `email_reader__status` with the `read` permission and empty arguments `{}`. Reader availability, polling interval, last mailbox check and message count; no mail contents or commands. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -308,8 +308,6 @@ send_wind
 Selecting command xx
 
 Reboot OS system Shutdown OS system Run program 1-8 if exists
-
-MCP Server
 
 ## Support
 

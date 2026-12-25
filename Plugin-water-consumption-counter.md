@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.2.8` |
+| Version | `1.2.9` |
 | Category | [Irrigation and water management](Plugin-Catalog#irrigation-and-water-management) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -60,9 +60,9 @@ The button deletes the total measured consumption values.
 
 The calculation remains an estimate based on configured liters per second and running time. It does not read or verify a physical water meter.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `water_consumption_counter__status` with the `read` permission and empty arguments `{}`. Both master-station accumulated volumes in liters, last reset and recent master runtime; values are estimates, not physical meter readings. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -83,8 +83,6 @@ When plug-in data on Home is enabled, an active master station shows total estim
 Every running station assigned to a master shows its increasing estimated consumption for the current run. Stations without an assigned master show no estimated value.
 
 Values below 1000 liters are displayed in liters; larger values are displayed in cubic meters.
-
-MCP Server
 
 ## Support
 

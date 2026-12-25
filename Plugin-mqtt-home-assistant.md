@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.2` |
+| Version | `1.0.3` |
 | Category | [Automation and integrations](Plugin-Catalog#automation-and-integrations) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -47,9 +47,9 @@ This plugin can expose:
 * Current loop tank extension values: level percentage and volume for each enabled current loop tank.
 * Availability status so Home Assistant can show unavailable entities when a station, sensor, or optional plugin is disabled or not responding.
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `mqtt_home_assistant__status` with the `read` permission and empty arguments `{}`. Cached Home Assistant MQTT connection and discovery/publish timestamps; no credentials. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -142,8 +142,6 @@ Devices and associated Entities made available with this plugin are:
 - Current loop tank extension entities, when enabled: level percentage and volume for each enabled current loop tank.
 
 - Device availability status is published so Home Assistant can show unavailable entities when a station, sensor, or optional plugin is disabled or not responding.
-
-MCP Server
 
 ## Support
 

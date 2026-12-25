@@ -8,7 +8,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `1.0.10` |
+| Version | `1.0.11` |
 | Category | [Energy and building control](Plugin-Catalog#energy-and-building-control) |
 | Author | Martin Pihrt |
 | License | `GPL-3.0` |
@@ -75,9 +75,9 @@ Shelly API:
 * https://shelly-api-docs.shelly.cloud/gen1/
 * https://shelly-api-docs.shelly.cloud/gen2/
 
-#### MCP read access
+#### MCP integration
 
-Activate this plugin together with MCP Server to expose `shelly_cloud_integrator__status` with the `read` permission and empty arguments `{}`. All Shelly devices, temperatures including addon DS probes, humidity, power, energy, voltage, battery, inputs and outputs. Reading uses cached state, does not initiate device/network requests or actions, and never exports credentials. Unavailable or stale measurements are identified explicitly.
+This plugin supports read-only access through MCP Server. See the [MCP Server guide](https://github.com/martinpihrt/OSPy/blob/beta/ospy/docs/MCP_Server.md) for connection instructions and the complete command reference.
 
 ## In-app help and settings notes
 
@@ -130,8 +130,6 @@ Dependent plug-ins can identify configured Shelly devices before their first rea
 Shelly 2.5 is supported in roller and switch modes through cloud or local reading. Its shared voltage, local network address and RSSI are read from the corresponding device response.
 
 A local device preview is shown in the add and edit form, list and cards. Changing the selected device type or generation updates the preview immediately. Select the image to open the matching official Shelly Knowledge Base page in a new tab.
-
-MCP Server
 
 ## Support
 
